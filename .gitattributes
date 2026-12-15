@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ipynb -text
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.pdf binary
