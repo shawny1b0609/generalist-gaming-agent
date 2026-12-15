@@ -1,0 +1,36 @@
+{
+  "name": "Kite",
+  "submission": 59871243,
+  "sha256": "d8943f03fab0386fd367f4148b5bbbb9be709122ec4572fb83a77851b60bf532",
+  "upstream_v22": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
+  "export_sha256": "4d832e8790ca835e8270b5925e41af4b3b1029ef0ed6378acdc7576c4bc32e86",
+  "operators_sha256": "c0043713e11c5d30bbc9e9a6c67d11d527c00bd0014456cdf8f945b56a8ec527",
+  "cells": {
+    "sail_altitude.py": 33,
+    "sail_control.py": 34,
+    "sail_sites.py": 35,
+    "sail_lanes.py": 36,
+    "relay_control.py": 37,
+    "precision_control.py": 38,
+    "router.py": 39
+  },
+  "kernel": {
+    "language": "python",
+    "kernel_type": "notebook",
+    "enable_gpu": true,
+    "enable_internet": false,
+    "enable_tpu": false,
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253",
+      "carsonrodrigues/py312-portable"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "machine_shape": "NvidiaRtxPro6000"
+  }
+}

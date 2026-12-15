@@ -1,0 +1,318 @@
+{
+  "trials": [
+    {
+      "id": 59474565,
+      "at": "2026-12-07T04:29:37.720Z",
+      "name": "35B-B",
+      "score": 0.036,
+      "status": "COMPLETE",
+      "change": "Adapt a 35B model on external trajectories for 16k steps."
+    },
+    {
+      "id": 59491186,
+      "at": "2026-12-07T11:41:19.600Z",
+      "name": "35B-Base",
+      "score": null,
+      "status": "COMPLETE",
+      "change": "Disable the adapter for a base model check."
+    },
+    {
+      "id": 59491942,
+      "at": "2026-12-07T12:03:34.680Z",
+      "name": "61M-L",
+      "score": 0.027,
+      "status": "COMPLETE",
+      "change": "Train the local 61M policy on 12.29M sampled examples."
+    },
+    {
+      "id": 59492107,
+      "at": "2026-12-07T12:07:42.170Z",
+      "name": "61M-C",
+      "score": 0.025,
+      "status": "COMPLETE",
+      "change": "Extend training to 24.58M sampled examples in the cloud."
+    },
+    {
+      "id": 59814387,
+      "at": "2026-12-13T14:53:51.010Z",
+      "name": "4B",
+      "score": 0.026,
+      "status": "COMPLETE",
+      "change": "Use a 4B vision model for direct control on CPU."
+    },
+    {
+      "id": 59815294,
+      "at": "2026-12-13T15:13:12.803Z",
+      "name": "Broad",
+      "score": null,
+      "status": "ERROR",
+      "change": "Combine several control routines under one policy."
+    },
+    {
+      "id": 59826300,
+      "at": "2026-12-13T19:48:18.960Z",
+      "name": "Layout",
+      "score": 0.026,
+      "status": "COMPLETE",
+      "change": "Use screen layout to locate interactive regions."
+    },
+    {
+      "id": 59828410,
+      "at": "2026-12-13T21:03:48.513Z",
+      "name": "Tempo",
+      "score": 0.049,
+      "status": "COMPLETE",
+      "change": "Adjust the timing of repeated and delayed inputs."
+    },
+    {
+      "id": 59839724,
+      "at": "2026-12-14T01:49:54.103Z",
+      "name": "Sky",
+      "score": 0.181,
+      "status": "COMPLETE",
+      "change": "Pair a 35B model with the existing controller."
+    },
+    {
+      "id": 59842701,
+      "at": "2026-12-14T03:17:09.837Z",
+      "name": "Sail",
+      "score": 0.376,
+      "status": "COMPLETE",
+      "change": "Pair a 125B model with four fast control routines."
+    },
+    {
+      "id": 59854855,
+      "at": "2026-12-14T07:56:01.250Z",
+      "name": "Reference",
+      "score": 0.345,
+      "status": "COMPLETE",
+      "change": "Reproduce the public v22 decision policy."
+    },
+    {
+      "id": 59859225,
+      "at": "2026-12-14T09:33:09.620Z",
+      "name": "Compass",
+      "score": 0.32,
+      "status": "COMPLETE",
+      "change": "Distinguish digit keys from action durations."
+    },
+    {
+      "id": 59871243,
+      "at": "2026-12-14T14:08:33.973Z",
+      "name": "Kite",
+      "score": 0.386,
+      "status": "COMPLETE",
+      "change": "Add drag geometry, card moves and shape matching."
+    },
+    {
+      "id": 59892217,
+      "at": "2026-12-15T00:00:44.543Z",
+      "name": "Swift",
+      "score": 0.384,
+      "status": "COMPLETE",
+      "change": "Reduce direct vision input to 512 px and shorten waits."
+    },
+    {
+      "id": 59892247,
+      "at": "2026-12-15T00:00:57.473Z",
+      "name": "Breeze",
+      "score": 0.35,
+      "status": "COMPLETE",
+      "change": "Ask the planner to review recent inputs against visible progress."
+    },
+    {
+      "id": 59905629,
+      "at": "2026-12-15T06:28:48.750Z",
+      "name": "Tern",
+      "score": 0.372,
+      "status": "COMPLETE",
+      "change": "Limit keyboard output to controls inferred from the brief."
+    }
+  ],
+  "snapshots": [
+    {
+      "at": "2026-12-13T10:50:15Z",
+      "place": 2341,
+      "teams": 2540,
+      "score": 0.036,
+      "cut_place": 127,
+      "cut_score": 0.406
+    },
+    {
+      "at": "2026-12-13T17:35:40Z",
+      "place": 2363,
+      "teams": 2566,
+      "score": 0.036,
+      "cut_place": 128,
+      "cut_score": 0.406
+    },
+    {
+      "at": "2026-12-13T19:08:47Z",
+      "place": 2367,
+      "teams": 2574,
+      "score": 0.036,
+      "cut_place": 128,
+      "cut_score": 0.406
+    },
+    {
+      "at": "2026-12-13T20:14:15Z",
+      "place": 2370,
+      "teams": 2580,
+      "score": 0.036,
+      "cut_place": 129,
+      "cut_score": 0.406
+    },
+    {
+      "at": "2026-12-13T20:59:43Z",
+      "place": 2371,
+      "teams": 2582,
+      "score": 0.036,
+      "cut_place": 129,
+      "cut_score": 0.406
+    },
+    {
+      "at": "2026-12-13T21:48:16Z",
+      "place": 2376,
+      "teams": 2588,
+      "score": 0.036,
+      "cut_place": 129,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-13T22:27:27Z",
+      "place": 2377,
+      "teams": 2590,
+      "score": 0.036,
+      "cut_place": 129,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-13T23:29:16Z",
+      "place": 2383,
+      "teams": 2597,
+      "score": 0.036,
+      "cut_place": 129,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T00:40:05Z",
+      "place": 2388,
+      "teams": 2601,
+      "score": 0.036,
+      "cut_place": 130,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T01:12:46Z",
+      "place": 2391,
+      "teams": 2604,
+      "score": 0.036,
+      "cut_place": 130,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T01:51:04Z",
+      "place": 2393,
+      "teams": 2605,
+      "score": 0.036,
+      "cut_place": 130,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T02:42:22Z",
+      "place": 2396,
+      "teams": 2610,
+      "score": 0.036,
+      "cut_place": 130,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T02:59:49Z",
+      "place": 2333,
+      "teams": 2613,
+      "score": 0.049,
+      "cut_place": 130,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T04:29:22Z",
+      "place": 2339,
+      "teams": 2620,
+      "score": 0.049,
+      "cut_place": 131,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T05:15:18Z",
+      "place": 2342,
+      "teams": 2621,
+      "score": 0.049,
+      "cut_place": 131,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T05:44:15Z",
+      "place": 2345,
+      "teams": 2624,
+      "score": 0.049,
+      "cut_place": 131,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T07:56:18Z",
+      "place": 1604,
+      "teams": 2631,
+      "score": 0.181,
+      "cut_place": 131,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T09:33:20Z",
+      "place": 592,
+      "teams": 2640,
+      "score": 0.376,
+      "cut_place": 132,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-14T20:27:04Z",
+      "place": 419,
+      "teams": 2682,
+      "score": 0.386,
+      "cut_place": 134,
+      "cut_score": 0.407
+    },
+    {
+      "at": "2026-12-15T01:26:57Z",
+      "place": 426,
+      "teams": 2702,
+      "score": 0.386,
+      "cut_place": 135,
+      "cut_score": 0.408
+    },
+    {
+      "at": "2026-12-15T06:25:15Z",
+      "place": 434,
+      "teams": 2717,
+      "score": 0.386,
+      "cut_place": 135,
+      "cut_score": 0.408
+    },
+    {
+      "at": "2026-12-15T12:36:42Z",
+      "place": 444,
+      "teams": 2748,
+      "score": 0.386,
+      "cut_place": 137,
+      "cut_score": 0.408
+    },
+    {
+      "at": "2026-12-15T13:49:19Z",
+      "place": 446,
+      "teams": 2754,
+      "score": 0.386,
+      "cut_place": 137,
+      "cut_score": 0.408
+    }
+  ]
+}

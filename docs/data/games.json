@@ -1,0 +1,1839 @@
+[
+  {
+    "id": "g2048",
+    "name": "2048",
+    "genre": "Tile puzzle",
+    "unit": "points",
+    "note": "The controller reads the tiles and tests each slide before pressing a direction.",
+    "game": "g2048",
+    "kind": "control",
+    "duration": 120,
+    "record": "26145cff461a8355ee0e6b67207b21ee250a907508a320f3d5bdc38c62515e7a",
+    "peak": 2492,
+    "seed": 901215,
+    "video": "g2048",
+    "source": {
+      "repo": "https://github.com/gabrielecirulli/2048",
+      "commit": "478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "puttlab",
+    "name": "PuttLab",
+    "genre": "Mini golf",
+    "unit": "holes",
+    "note": "The controller estimates the angle and length of a drag from the ball and the cup.",
+    "game": "puttlab",
+    "kind": "control",
+    "duration": 120,
+    "record": "2dbf4c1f32848b60cd3e7072db54786580841ec240f7b42d2af9b010818ce365",
+    "peak": 9,
+    "seed": 901215,
+    "video": "puttlab",
+    "source": {
+      "repo": "https://github.com/MateusSKV9/puttlab",
+      "commit": "35a86b8b183391ebd9a872f54dbae3863292525b",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "radius_raid",
+    "name": "Radius Raid",
+    "genre": "Arena",
+    "unit": "points",
+    "note": "The controller moves and points in the same input sequence.",
+    "game": "radius_raid",
+    "kind": "control",
+    "duration": 120,
+    "record": "1679415b7b91081004d8be3923c175bf9511f87a7b3fa2e0dfea36ac2593ad5f",
+    "peak": 440,
+    "seed": 901215,
+    "video": "radius_raid",
+    "source": {
+      "repo": "https://github.com/jackrugile/radius-raid-js13k",
+      "commit": "361ab5166570cfc8a29a4fc15c9afba566117b66",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "shapeblocks",
+    "name": "ShapeBlocks",
+    "genre": "Shape matching",
+    "unit": "points",
+    "note": "The controller drags shapes toward matching outlines. It passed 30 turns back to an inactive fallback.",
+    "game": "shapeblocks",
+    "kind": "control",
+    "duration": 120,
+    "record": "83a42177d4620cd88aa2414cb4d06e7caace4bacd322a870ae07bc619dd17d10",
+    "peak": 1710,
+    "seed": 901215,
+    "video": "shapeblocks",
+    "source": {
+      "license": "MIT",
+      "repo": "https://github.com/js13kGames/shapeblocks"
+    }
+  },
+  {
+    "id": "agent_zero_volt_x",
+    "kind": "agent",
+    "name": "Zero Volt X",
+    "genre": "Arcade",
+    "unit": "points",
+    "note": "A generated controller issued most of the movement commands. The best score stopped increasing after minute five.",
+    "game": "zero_volt_x",
+    "duration": 600.0,
+    "seed": 841219,
+    "source": {
+      "repo": "https://github.com/deepnight/ld39-zeroVoltX",
+      "commit": "10ffc738f7d2da1e79e3d84b13f573ee4c7d49da",
+      "license": "Apache-2.0"
+    },
+    "peak": 2300,
+    "minutes": [
+      50,
+      175,
+      415,
+      1300,
+      2300,
+      2300,
+      2300,
+      2300,
+      2300,
+      2300
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 608,
+        "action": [
+          608,
+          "(799, 500)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1208,
+        "action": [
+          1208,
+          "ArrowRight + z + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 1808,
+        "action": [
+          1808,
+          "ArrowRight + z + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 2408,
+        "action": [
+          2408,
+          "ArrowRight + z + a + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3008,
+        "action": [
+          3008,
+          "ArrowLeft + z + a + d + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3608,
+        "action": [
+          3608,
+          "ArrowLeft + ArrowDown + z + s + a + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4208,
+        "action": [
+          4208,
+          "ArrowLeft + ArrowDown + z + s + a + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4808,
+        "action": [
+          4808,
+          "ArrowLeft + ArrowDown + z + s + a + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 5408,
+        "action": [
+          5408,
+          "ArrowLeft + z + s + a + d + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 6008,
+        "action": [
+          6008,
+          "ArrowRight + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 6608,
+        "action": [
+          6608,
+          "ArrowRight + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 7208,
+        "action": [
+          7204,
+          "ArrowRight + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 7808,
+        "action": [
+          7808,
+          "ArrowLeft + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 8408,
+        "action": [
+          8408,
+          "ArrowLeft + z + s + a + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 9008,
+        "action": [
+          9004,
+          "ArrowLeft + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 9608,
+        "action": [
+          9604,
+          "ArrowRight + ArrowDown + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 10208,
+        "action": [
+          10208,
+          "ArrowLeft + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 10808,
+        "action": [
+          10804,
+          "ArrowLeft + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 11408,
+        "action": [
+          11404,
+          "ArrowLeft + z + s + (800, 500) → (800, 500)",
+          "ctl"
+        ]
+      }
+    ],
+    "record": "d66dace3d7773c37818dd13fb8c56ec90900237b666bd1bde851001e4a3828c8",
+    "video": "agent_zero_volt_x",
+    "replay": {
+      "seconds": 120,
+      "minutes": [
+        50,
+        175
+      ],
+      "checkpoints": [
+        [
+          4,
+          true,
+          0.0,
+          0.0
+        ],
+        [
+          608,
+          false,
+          0.33462,
+          6e-05
+        ],
+        [
+          1208,
+          false,
+          0.28576,
+          1e-05
+        ],
+        [
+          1808,
+          false,
+          0.28604,
+          1e-05
+        ]
+      ],
+      "log_sha256": "cf251283b80b9fdab02a1d26d82e4a7c12ca820ab14ad0e6214941e71d597c64"
+    }
+  },
+  {
+    "id": "agent_elematter",
+    "kind": "agent",
+    "name": "Elematter",
+    "genre": "Tower defense",
+    "unit": "waves",
+    "note": "The agent reached wave 20 by minute five. No higher wave appeared in the next five minutes.",
+    "game": "elematter",
+    "duration": 600.0,
+    "seed": 841219,
+    "source": {
+      "repo": "https://github.com/jackrugile/elematter-js13k",
+      "commit": "b7c4c0a9e06446a9afacbd605ea1efb0ae3433ae",
+      "license": "MIT"
+    },
+    "peak": 20,
+    "minutes": [
+      1,
+      4,
+      5,
+      16,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          448,
+          "click (589, 335)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 1204,
+        "action": [
+          1204,
+          "click (860, 208)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1812,
+        "action": [
+          1812,
+          "click (543, 338)",
+          "act"
+        ]
+      },
+      {
+        "frame": 2412,
+        "action": [
+          2412,
+          "click (874, 498)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3020,
+        "action": [
+          3020,
+          "(659, 498) → (659, 302)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3624,
+        "action": [
+          3624,
+          "click (809, 498)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4232,
+        "action": [
+          4232,
+          "click (818, 498)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4840,
+        "action": [
+          4840,
+          "(818, 368) → (1121, 780)",
+          "act"
+        ]
+      },
+      {
+        "frame": 5440,
+        "action": [
+          5440,
+          "(818, 493) → (867, 493)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6048,
+        "action": [
+          6048,
+          "(858, 493) → (907, 490)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6648,
+        "action": [
+          6648,
+          "(872, 210)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7252,
+        "action": [
+          7252,
+          "(872, 210)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7852,
+        "action": [
+          7848,
+          "(858, 208)",
+          "act"
+        ]
+      },
+      {
+        "frame": 8460,
+        "action": [
+          8460,
+          "(860, 211)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9064,
+        "action": [
+          9064,
+          "click (860, 208)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9664,
+        "action": [
+          9664,
+          "click (461, 338)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10268,
+        "action": [
+          10268,
+          "(854, 206)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10876,
+        "action": [
+          10876,
+          "(854, 206)",
+          "act"
+        ]
+      },
+      {
+        "frame": 11476,
+        "action": [
+          11476,
+          "(854, 206) → (1119, 776)",
+          "act"
+        ]
+      }
+    ],
+    "record": "3614c754cebaf69b909c24eb24d41038684714076acda5b5df37f17c38ce3de9",
+    "video": "agent_elematter",
+    "replay": {
+      "seconds": 120,
+      "minutes": [
+        1,
+        4
+      ],
+      "checkpoints": [
+        [
+          4,
+          false,
+          0.10062,
+          0.00096
+        ],
+        [
+          604,
+          false,
+          0.10189,
+          0.00096
+        ],
+        [
+          1204,
+          false,
+          0.11383,
+          0.00113
+        ],
+        [
+          1812,
+          false,
+          0.19006,
+          0.00177
+        ]
+      ],
+      "log_sha256": "9a957301d29f497524b9ebf1381418caec2ce1c1a352a8ec2caaca40762ea70d"
+    }
+  },
+  {
+    "id": "agent_puttlab",
+    "kind": "agent",
+    "name": "PuttLab",
+    "genre": "Mini golf",
+    "unit": "holes",
+    "note": "The full agent completed two holes in its first minute. The separate controller demo uses a different seed.",
+    "game": "puttlab",
+    "duration": 600.0,
+    "seed": 841219,
+    "source": {
+      "repo": "https://github.com/MateusSKV9/puttlab",
+      "commit": "35a86b8b183391ebd9a872f54dbae3863292525b",
+      "license": "MIT"
+    },
+    "peak": 2,
+    "minutes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          560,
+          "mouse.left + (1054, 452) → (1032, 369)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 1204,
+        "action": [
+          1196,
+          "mouse.left + (762, 552) → (748, 517)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 1804,
+        "action": [
+          1804,
+          "mouse.left + (600, 349) → (567, 345)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 2404,
+        "action": [
+          2396,
+          "mouse.left + (983, 491) → (977, 522)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 3004,
+        "action": [
+          2996,
+          "mouse.left + (767, 565) → (725, 551)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 3604,
+        "action": [
+          3596,
+          "mouse.left + (480, 357) → (415, 378)",
+          "pull"
+        ]
+      },
+      {
+        "frame": 4204,
+        "action": [
+          4204,
+          "(429, 288) → (429, 351)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4804,
+        "action": [
+          4412,
+          "(478, 352) → (432, 365)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 5404,
+        "action": [
+          5236,
+          "(800, 601)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 6012,
+        "action": [
+          6012,
+          "(765, 594) → (1115, 689)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6612,
+        "action": [
+          6612,
+          "(421, 408) → (559, 272)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7212,
+        "action": [
+          7164,
+          "(665, 326) → (568, 339)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 7816,
+        "action": [
+          7816,
+          "(429, 632)",
+          "act"
+        ]
+      },
+      {
+        "frame": 8416,
+        "action": [
+          8268,
+          "(478, 352) → (341, 372)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 9016,
+        "action": [
+          9012,
+          "r + (571, 352) → (345, 384)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 9624,
+        "action": [
+          9624,
+          "(730, 755) → (689, 727)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10224,
+        "action": [
+          10140,
+          "(856, 654) → (840, 821)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 10832,
+        "action": [
+          10832,
+          "(478, 352) → (661, 411)",
+          "act"
+        ]
+      },
+      {
+        "frame": 11432,
+        "action": [
+          11360,
+          "(424, 402) → (337, 427)",
+          "turn"
+        ]
+      }
+    ],
+    "record": "2055d16a76eabfea98631ad6db77d00a387105c43e0f697e404141d04d072a8a"
+  },
+  {
+    "id": "agent_klondike",
+    "kind": "agent",
+    "name": "Klondike",
+    "genre": "Solitaire",
+    "unit": "foundation cards",
+    "note": "The card controller moved 13 cards to the foundations. A full deck requires 52.",
+    "game": "klondike",
+    "duration": 600.0,
+    "seed": 841219,
+    "source": {
+      "repo": "https://github.com/milsaware/Javascript-Solitaire",
+      "commit": "2fa74dad803d4d90841ca65089713c8351015a6b",
+      "license": "GPL-3.0"
+    },
+    "peak": 13,
+    "minutes": [
+      5,
+      9,
+      12,
+      12,
+      12,
+      12,
+      12,
+      13,
+      13,
+      13
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          600,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 1204,
+        "action": [
+          1200,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 1804,
+        "action": [
+          1800,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 2404,
+        "action": [
+          2400,
+          "mouse.left + (904, 441) → (1112, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 3004,
+        "action": [
+          3000,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 3604,
+        "action": [
+          3600,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 4204,
+        "action": [
+          4200,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 4804,
+        "action": [
+          4800,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 5404,
+        "action": [
+          5400,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 6004,
+        "action": [
+          6000,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 6604,
+        "action": [
+          6600,
+          "mouse.left + (592, 241) → (592, 463)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 7204,
+        "action": [
+          7200,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 7804,
+        "action": [
+          7800,
+          "mouse.left + (1008, 485) → (1112, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 8404,
+        "action": [
+          8400,
+          "mouse.left + (904, 485) → (1112, 573)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 9004,
+        "action": [
+          9000,
+          "mouse.left + (904, 485) → (696, 419)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 9604,
+        "action": [
+          9600,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 10204,
+        "action": [
+          10200,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 10804,
+        "action": [
+          10800,
+          "mouse.left + (488, 397) → (904, 241)",
+          "stack"
+        ]
+      },
+      {
+        "frame": 11404,
+        "action": [
+          11400,
+          "mouse.left + (488, 241)",
+          "stack"
+        ]
+      }
+    ],
+    "record": "9b640f9dde5877f617b78c0e67d120edf0cc3803934bd2b26f15e2210daab804"
+  },
+  {
+    "id": "agent_canvas_cruiser",
+    "kind": "agent",
+    "name": "Canvas Cruiser",
+    "genre": "Racing",
+    "unit": "laps",
+    "note": "The car covered part of a lap. It never finished a full lap in this session.",
+    "game": "canvas_cruiser",
+    "duration": 600.0,
+    "seed": 841236,
+    "source": {
+      "repo": "https://github.com/v-p-m/canvas-cruiser",
+      "commit": "586daa15006f531abfbbb45ca2754bb1209a99f5",
+      "license": "MIT"
+    },
+    "peak": 0.6490527189817573,
+    "minutes": [
+      0.4,
+      0.4,
+      0.4,
+      0.6490527189817573,
+      0.6490527189817573,
+      0.6490527189817573,
+      0.6490527189817573,
+      0.6490527189817573,
+      0.6490527189817573,
+      0.6490527189817573
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 608,
+        "action": [
+          608,
+          "ArrowRight + (800, 380) → (800, 380)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1220,
+        "action": [
+          1220,
+          "ArrowUp + (800, 380) → (800, 380)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1820,
+        "action": [
+          1820,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 2420,
+        "action": [
+          2408,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3020,
+        "action": [
+          3016,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3620,
+        "action": [
+          3616,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4220,
+        "action": [
+          4208,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4820,
+        "action": [
+          4812,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 5428,
+        "action": [
+          5428,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6028,
+        "action": [
+          6008,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6640,
+        "action": [
+          6640,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7244,
+        "action": [
+          7244,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7852,
+        "action": [
+          7852,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 8456,
+        "action": [
+          8456,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9060,
+        "action": [
+          9048,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9660,
+        "action": [
+          9648,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10260,
+        "action": [
+          10248,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10868,
+        "action": [
+          10868,
+          "ArrowUp + (799, 400) → (799, 400)",
+          "act"
+        ]
+      },
+      {
+        "frame": 11468,
+        "action": [
+          11460,
+          "ArrowDown + ArrowLeft + (799, 400) → (799, 400)",
+          "act"
+        ]
+      }
+    ],
+    "record": "5bfe462a4b8e4d423daba057361aacd92b0d94612cf4ad79fcdccc02d757da18"
+  },
+  {
+    "id": "agent_canvas_td",
+    "kind": "agent",
+    "name": "Canvas TD",
+    "genre": "Tower defense",
+    "unit": "enemies cleared",
+    "note": "The best count reached 221 in minute six and then held steady.",
+    "game": "canvas_td",
+    "duration": 600.0,
+    "seed": 841236,
+    "source": {
+      "repo": "https://github.com/tddyco/canvas-td",
+      "commit": "3309b741e7bf86cacb7fd3c1938ac20442c3bbbc",
+      "license": "MIT"
+    },
+    "peak": 221,
+    "minutes": [
+      46,
+      91,
+      160,
+      194,
+      204,
+      221,
+      221,
+      221,
+      221,
+      221
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          604,
+          "click (98, 78)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1208,
+        "action": [
+          1208,
+          "(50, 520) → (400, 170)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1808,
+        "action": [
+          1808,
+          "(48, 520) → (560, 95)",
+          "act"
+        ]
+      },
+      {
+        "frame": 2420,
+        "action": [
+          2420,
+          "(509, 290) → (688, 350)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3020,
+        "action": [
+          3020,
+          "(48, 520) → (160, 93)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3628,
+        "action": [
+          3628,
+          "(688, 350) → (168, 525)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4236,
+        "action": [
+          4236,
+          "(688, 120) → (80, 494)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4844,
+        "action": [
+          4844,
+          "click (736, 525)",
+          "act"
+        ]
+      },
+      {
+        "frame": 5452,
+        "action": [
+          5452,
+          "(795, 140)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6052,
+        "action": [
+          6048,
+          "(688, 350) → (288, 380)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6652,
+        "action": [
+          6644,
+          "(691, 350) → (237, 380)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7260,
+        "action": [
+          7260,
+          "click (72, 405)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7860,
+        "action": [
+          7860,
+          "click (795, 157)",
+          "act"
+        ]
+      },
+      {
+        "frame": 8464,
+        "action": [
+          8464,
+          "click (419, 22)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9068,
+        "action": [
+          9068,
+          "click (400, 25)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9672,
+        "action": [
+          9672,
+          "ArrowDown + (400, 250) → (400, 250)",
+          "unstick"
+        ]
+      },
+      {
+        "frame": 10276,
+        "action": [
+          10276,
+          "click (400, 250)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10880,
+        "action": [
+          10880,
+          "click (400, 25)",
+          "act"
+        ]
+      },
+      {
+        "frame": 11480,
+        "action": [
+          11480,
+          "click (400, 280)",
+          "act"
+        ]
+      }
+    ],
+    "record": "7d3d9d9ef2522354e1a58c44d2173827e99a67f81f3b77480a3ef066a210026a"
+  },
+  {
+    "id": "agent_black_hole_square",
+    "kind": "agent",
+    "name": "Black Hole Square",
+    "genre": "Logic puzzle",
+    "unit": "puzzles",
+    "note": "Solving the first puzzle took more than two minutes. The fifth was solved in minute eight.",
+    "game": "black_hole_square",
+    "duration": 600.0,
+    "seed": 841270,
+    "source": {
+      "repo": "https://github.com/Quinten/black-hole-square",
+      "commit": "4a760a0f3d182c833e345937a0fe4b7704afd737",
+      "license": "MIT"
+    },
+    "peak": 5,
+    "minutes": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      3,
+      5,
+      5,
+      5
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          120,
+          "(1012, 500) → (401, 500)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 1204,
+        "action": [
+          1120,
+          "click (860, 320)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 1804,
+        "action": [
+          1540,
+          "click (860, 669)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 2404,
+        "action": [
+          2364,
+          "click (860, 552)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 3004,
+        "action": [
+          2972,
+          "(860, 669) → (860, 437)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 3604,
+        "action": [
+          3312,
+          "(743, 320) → (860, 320)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 4204,
+        "action": [
+          3904,
+          "(743, 552) → (860, 552)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 4804,
+        "action": [
+          4668,
+          "(743, 313) → (743, 430)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 5404,
+        "action": [
+          5284,
+          "(743, 313) → (743, 430)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 6004,
+        "action": [
+          5528,
+          "(976, 545) → (743, 545)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 6604,
+        "action": [
+          6108,
+          "(976, 545) → (743, 430)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 7204,
+        "action": [
+          7200,
+          "(320, 400) → (1120, 400)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 7804,
+        "action": [
+          7776,
+          "(976, 545) → (743, 545)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 8404,
+        "action": [
+          8304,
+          "(320, 400) → (860, 545)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 9004,
+        "action": [
+          8512,
+          "(743, 545) → (743, 430)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 9604,
+        "action": [
+          9232,
+          "(860, 430)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 10204,
+        "action": [
+          9816,
+          "(976, 545) → (743, 313)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 10804,
+        "action": [
+          10396,
+          "(626, 545) → (860, 545)",
+          "turn"
+        ]
+      },
+      {
+        "frame": 11404,
+        "action": [
+          10984,
+          "(626, 313) → (1120, 400)",
+          "turn"
+        ]
+      }
+    ],
+    "record": "472744bdd46e749e3d8ebbfd40b3960e9c0298a7f2d37851e2d726b06889ff30"
+  },
+  {
+    "id": "agent_progress_knight",
+    "kind": "agent",
+    "name": "Progress Knight",
+    "genre": "Idle RPG",
+    "unit": "total levels",
+    "note": "The total level count increased in each of the ten observed minutes.",
+    "game": "progress_knight",
+    "duration": 600.0,
+    "seed": 841270,
+    "source": {
+      "repo": "https://github.com/ihtasham42/progress-knight",
+      "commit": "f6dd0c3c444d838f80325bbdca918160b99e89e5",
+      "license": "Unlicense"
+    },
+    "peak": 54,
+    "minutes": [
+      15,
+      20,
+      25,
+      29,
+      34,
+      38,
+      44,
+      47,
+      51,
+      54
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 608,
+        "action": [
+          608,
+          "click (421, 140)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1224,
+        "action": [
+          1224,
+          "click (30, 129)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1824,
+        "action": [
+          1824,
+          "click (413, 143)",
+          "act"
+        ]
+      },
+      {
+        "frame": 2428,
+        "action": [
+          2428,
+          "move (591, 105)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3032,
+        "action": [
+          3032,
+          "click (30, 129)",
+          "act"
+        ]
+      },
+      {
+        "frame": 3632,
+        "action": [
+          3632,
+          "move (802, 332)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4232,
+        "action": [
+          4232,
+          "click (405, 147)",
+          "act"
+        ]
+      },
+      {
+        "frame": 4836,
+        "action": [
+          4836,
+          "move (802, 332)",
+          "act"
+        ]
+      },
+      {
+        "frame": 5440,
+        "action": [
+          5440,
+          "move (802, 332)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6044,
+        "action": [
+          6044,
+          "(397, 181) → (802, 332)",
+          "act"
+        ]
+      },
+      {
+        "frame": 6648,
+        "action": [
+          6648,
+          "(548, 225) → (405, 181)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7248,
+        "action": [
+          7248,
+          "click (405, 190)",
+          "act"
+        ]
+      },
+      {
+        "frame": 7848,
+        "action": [
+          7848,
+          "click (405, 203)",
+          "act"
+        ]
+      },
+      {
+        "frame": 8456,
+        "action": [
+          8456,
+          "(405, 146)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9060,
+        "action": [
+          9060,
+          "(405, 146)",
+          "act"
+        ]
+      },
+      {
+        "frame": 9664,
+        "action": [
+          9664,
+          "(405, 146)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10268,
+        "action": [
+          10268,
+          "(405, 146)",
+          "act"
+        ]
+      },
+      {
+        "frame": 10872,
+        "action": [
+          10872,
+          "(405, 146)",
+          "act"
+        ]
+      },
+      {
+        "frame": 11476,
+        "action": [
+          11476,
+          "click (405, 146)",
+          "act"
+        ]
+      }
+    ],
+    "record": "4342f2297793d83689155f8e572eea16c8bf9166778ef348ad964076f3f71511"
+  },
+  {
+    "id": "agent_space_huggers",
+    "kind": "agent",
+    "name": "Space Huggers",
+    "genre": "Platformer",
+    "unit": "points",
+    "note": "Progress slowed after the first minute. The game awards 100 points per level plus the number of enemies cleared.",
+    "game": "space_huggers",
+    "duration": 600.0,
+    "seed": 841236,
+    "source": {
+      "repo": "https://github.com/KilledByAPixel/SpaceHuggers",
+      "commit": "c31a5aaa116842bed4b7385921eaef54dea9681d",
+      "license": "GPL-3.0"
+    },
+    "peak": 117,
+    "minutes": [
+      110,
+      112,
+      115,
+      116,
+      116,
+      116,
+      117,
+      117,
+      117,
+      117
+    ],
+    "screens": [
+      {
+        "frame": 4,
+        "action": null
+      },
+      {
+        "frame": 604,
+        "action": [
+          600,
+          "ArrowRight + mouse.left + (1184, 420) → (1184, 420)",
+          "act"
+        ]
+      },
+      {
+        "frame": 1204,
+        "action": [
+          1192,
+          "mouse.left + (784, 480) → (784, 480)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 1812,
+        "action": [
+          1812,
+          "(784, 480)",
+          "act"
+        ]
+      },
+      {
+        "frame": 2412,
+        "action": [
+          2412,
+          "a + mouse.left + (160, 480) → (160, 480)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3012,
+        "action": [
+          3008,
+          "d + w + mouse.left + (1441, 250) → (1441, 250)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 3612,
+        "action": [
+          3612,
+          "d + mouse.left + (743, 476) → (743, 476)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4212,
+        "action": [
+          4208,
+          "a + mouse.left + (160, 450) → (160, 450)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 4812,
+        "action": [
+          4812,
+          "d + mouse.left + (1441, 460) → (1441, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 5412,
+        "action": [
+          5412,
+          "d + mouse.left + (1441, 460) → (1441, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 6012,
+        "action": [
+          6008,
+          "d + w + mouse.left + (1441, 460) → (1441, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 6612,
+        "action": [
+          6612,
+          "a + mouse.left + (160, 460) → (160, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 7212,
+        "action": [
+          7208,
+          "(1505, 470) → (1441, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 7812,
+        "action": [
+          7812,
+          "d + mouse.left + (861, 753) → (861, 753)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 8412,
+        "action": [
+          8412,
+          "d + mouse.left + (1441, 460) → (1441, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 9012,
+        "action": [
+          9008,
+          "w + mouse.left + (800, 250) → (800, 250)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 9612,
+        "action": [
+          9612,
+          "(96, 470) → (160, 460)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 10212,
+        "action": [
+          10212,
+          "click (952, 498)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 10812,
+        "action": [
+          10812,
+          "click (1064, 526)",
+          "ctl"
+        ]
+      },
+      {
+        "frame": 11420,
+        "action": [
+          11420,
+          "(799, 555)",
+          "act"
+        ]
+      }
+    ],
+    "record": "e4aeeb37060357646eb7481022876492bf93f73b5e3142365692daa28dd00f9f"
+  }
+]

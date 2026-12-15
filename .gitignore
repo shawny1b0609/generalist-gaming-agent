@@ -1,0 +1,15 @@
+/build/
+*.tmp
+__pycache__/
+*.py[cod]
+*.log
+.ipynb_checkpoints/
+.env
+.kaggle/
+kaggle.json
+*.pem
+*.key
+*.zip
+*.parquet
+*.safetensors
+.DS_Store

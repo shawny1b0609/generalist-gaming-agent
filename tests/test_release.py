@@ -1,0 +1,88 @@
+"""Offline integrity checks. Never run the model or access Kaggle."""
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+import unittest
+
+from scripts import build, record
+
+ROOT = build.ROOT
+SITE = ROOT / "docs"
+GAMES = json.loads((SITE / "data/games.json").read_bytes())
+HISTORY = json.loads(record.DATA.read_bytes())
+
+
+class ReleaseTest(unittest.TestCase):
+    def test_packaged_source(self):
+        self.assertEqual(build.digest(build.assemble()), build.RELEASE["export_sha256"])
+        for name in build.RELEASE["cells"]:
+            compile((build.AGENT/name).read_bytes(), name, "exec")
+        for path in build.AGENT.glob("*.ipynb"):
+            for cell in json.loads(path.read_bytes())["cells"]:
+                self.assertFalse(cell.get("outputs"))
+                self.assertIsNone(cell.get("execution_count"))
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            value = build.build(folder, "example")
+            self.assertEqual(value, build.RELEASE["export_sha256"])
+            for part in ["agent","operators"]:
+                meta = json.loads((folder/part/"kernel-metadata.json").read_bytes())
+                self.assertTrue(meta["is_private"])
+                self.assertFalse(meta["enable_internet"])
+                self.assertTrue(meta["id"].startswith("example/"))
+            with self.assertRaises(ValueError):
+                build.assemble(folder/"agent/candidate.ipynb")
+
+    def test_rank_is_an_observation(self):
+        trials, ranks = HISTORY["trials"], HISTORY["snapshots"]
+        self.assertEqual(len(trials),len({x["id"] for x in trials}))
+        self.assertEqual(trials,sorted(trials,key=lambda t:t["at"]))
+        self.assertEqual(ranks,sorted(ranks,key=lambda t:t["at"]))
+        self.assertTrue(all(1 <= r["place"] <= r["teams"] for r in ranks))
+        winners = list(record.milestones(trials))
+        self.assertEqual(winners[-1]["id"],build.RELEASE["submission"])
+        self.assertEqual((ROOT/"RESULTS.md").read_text(encoding="utf8"),record.render(HISTORY))
+
+    def test_strict_improvement(self):
+        rows=[{"score":v,"status":"COMPLETE"} for v in [None,.2,.2,.19,.3]]
+        rows += [{"score":.5,"status":"PENDING"}]
+        self.assertEqual(list(record.milestones(rows)),[rows[1],rows[4]])
+
+    def test_gallery(self):
+        self.assertEqual(len(GAMES),len({g["id"] for g in GAMES}))
+        for g in GAMES:
+            with self.subTest(game=g["id"]):
+                self.assertTrue((ROOT/"licenses"/(g["game"]+".txt")).exists())
+                self.assertRegex(g["record"],"^[a-f0-9]{64}$")
+                if g["kind"]=="agent":
+                    self.assertEqual(len(g["minutes"]),10)
+                    self.assertEqual(g["minutes"],sorted(g["minutes"]))
+                    self.assertEqual(g["minutes"][-1],g["peak"])
+                    self.assertEqual(len(g["screens"]),20)
+                    for step in g["screens"]:
+                        img=SITE/"play"/g["id"]/(str(step["frame"])+".jpg")
+                        self.assertTrue(img.is_file())
+                        if step["action"]:
+                            self.assertLessEqual(step["action"][0],step["frame"])
+                if "video" in g:
+                    file=SITE/"play"/g["video"]
+                    for ext in [".json",".jpg",".mp4"]:
+                        self.assertTrue(file.with_suffix(ext).is_file())
+                    tape=json.loads(file.with_suffix(".json").read_bytes())
+                    self.assertEqual(tape["duration"],120)
+                    self.assertEqual(tape["game"],g["game"])
+                    self.assertEqual(tape["seed"],g["seed"])
+                    self.assertEqual(tape["score"][-1][1],tape["peak"])
+                    if g["kind"]=="control":
+                        self.assertEqual(tape["notebook"],build.RELEASE["sha256"])
+                        self.assertEqual(tape["peak"],g["peak"])
+                    else:
+                        self.assertEqual(g["replay"]["minutes"],g["minutes"][:2])
+                        self.assertEqual(tape["peak"],g["minutes"][1])
+
+    def test_local_links(self):
+        for doc in ROOT.glob("*.md"):
+            for path in re.findall(r'\]\(([^)\s]+)\)',doc.read_text(encoding="utf8")):
+                if not path.startswith(("https:","http:","#")):
+                    self.assertTrue((ROOT/path.split("#")[0]).exists(),path)
