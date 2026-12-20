@@ -1,5 +1,1061 @@
 [
   {
+    "id": "shelter_blast_13kb",
+    "name": "Blast 13 Kilobytes",
+    "genre": "Interception",
+    "unit": "hits",
+    "note": "The controller leads incoming targets. The best count was still rising in the final minute.",
+    "game": "blast_13kb",
+    "kind": "local",
+    "duration": 600,
+    "record": "14f9f3c1f676eb462e85410679fa115de8fb525097ca778c11d4e086fc375ac2",
+    "peak": 381,
+    "seed": 136482,
+    "video": "shelter_blast_13kb",
+    "source": {
+      "repo": "https://github.com/js13kGames/blast-13-kilobytes",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          596,
+          "mouse.left+(694, 569) → (694, 569)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "mouse.left+(1051, 113) → (1051, 113)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1780,
+          "mouse.left+(1122, 403) → (1122, 403)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2348,
+          "mouse.left+(515, 258) → (515, 258)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2936,
+          "mouse.left+(941, 110) → (941, 110)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "mouse.left+(758, 517) → (758, 517)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "mouse.left+(945, 108) → (945, 108)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "mouse.left+(662, 177) → (662, 177)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5384,
+          "mouse.left+(616, 566) → (616, 566)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "mouse.left+(854, 509) → (854, 509)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "mouse.left+(555, 176) → (555, 176)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "mouse.left+(1019, 261) → (1019, 261)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "mouse.left+(1112, 501) → (1112, 501)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8396,
+          "mouse.left+(838, 545) → (838, 545)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "mouse.left+(753, 508) → (753, 508)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9584,
+          "mouse.left+(948, 544) → (948, 544)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "mouse.left+(936, 155) → (936, 155)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "mouse.left+(1015, 265) → (1015, 265)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "mouse.left+(658, 511) → (658, 511)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "mouse.left+(656, 226) → (656, 226)"
+        ]
+      }
+    ],
+    "minutes": [
+      36,
+      72,
+      105,
+      153,
+      197,
+      236,
+      273,
+      310,
+      344,
+      381
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
+    "id": "shelter_rainbow_dash",
+    "name": "Rainbow Dash",
+    "genre": "Lane changes",
+    "unit": "points",
+    "note": "The runner changes lanes to intercept collectibles. The best score came early, at 81 seconds.",
+    "game": "rainbow_dash",
+    "kind": "local",
+    "duration": 600,
+    "record": "61109bb49a206969e0b4cc79634c6f9f45cedbc3823c42980b5f454eedae3f60",
+    "peak": 32900,
+    "seed": 136482,
+    "video": "shelter_rainbow_dash",
+    "source": {
+      "repo": "https://github.com/js13kGames/rainbow-dash",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          568,
+          "2"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1180,
+          "2"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "3"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "1"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "2"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "3"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "1"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4796,
+          "2"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "(810, 608)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5988,
+          "2"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6596,
+          "2"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "1"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7764,
+          "2"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8368,
+          "2"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "3"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "2"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "1"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10788,
+          "2"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11376,
+          "(810, 607)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11984,
+          "2"
+        ]
+      }
+    ],
+    "minutes": [
+      26100,
+      32900,
+      32900,
+      32900,
+      32900,
+      32900,
+      32900,
+      32900,
+      32900,
+      32900
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
+    "id": "shelter_refuel_factory",
+    "name": "Refuel the Factory",
+    "genre": "Delivery",
+    "unit": "deliveries",
+    "note": "The ship has to collect orbs and return to unload. The last improvement came just after three minutes.",
+    "game": "refuel_factory",
+    "kind": "local",
+    "duration": 600,
+    "record": "9a40bad72aca5f2ed46bd013a4bb6954cdbfac4aded1295d0f9123ce1468bb5a",
+    "peak": 19,
+    "seed": 853049,
+    "video": "shelter_refuel_factory",
+    "source": {
+      "repo": "https://github.com/js13kGames/refuel-the-factory",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "ArrowLeft+ArrowDown"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "ArrowDown"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "ArrowRight+ArrowDown"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "ArrowUp"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "ArrowDown"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "ArrowLeft+ArrowUp"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "ArrowDown"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "ArrowRight"
+        ]
+      }
+    ],
+    "minutes": [
+      8,
+      8,
+      15,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
+    "id": "shelter_lovely_drive",
+    "name": "A Lovely Day for a Drive",
+    "genre": "Driving",
+    "unit": "distance",
+    "note": "The car drives in reverse. The local model wrote a steering program. Its best distance was reached near minute five.",
+    "game": "lovely_drive",
+    "kind": "local",
+    "duration": 600,
+    "record": "1a9fae41b6c561281cc3cc58b849bbd83585bf2355a7fc869f7fe6701be1b77b",
+    "peak": 28,
+    "seed": 843929,
+    "video": "shelter_lovely_drive",
+    "source": {
+      "repo": "https://github.com/js13kGames/its-a-lovely-day-for-a-drive",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 584,
+        "action": [
+          584,
+          "s+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1188,
+          "s+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "s+d+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2388,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2988,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3596,
+          "s+d+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4192,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4796,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "s+d+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7196,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7788,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8392,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8988,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9588,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10192,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10796,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11984,
+          "s+a+(800, 500) → (800, 500)"
+        ]
+      }
+    ],
+    "minutes": [
+      23,
+      23,
+      23,
+      23,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
+    "id": "shelter_tir",
+    "name": "TIR",
+    "genre": "Exploration",
+    "unit": "discovery",
+    "note": "The probe gets its first point at 11 seconds. Further movement produces no new personal best.",
+    "game": "tir",
+    "kind": "local",
+    "duration": 600,
+    "record": "3da130d25edbd12cc2339aa8e1e5a1dfe6b69c2c58aa9c9a1c3924e2f2a8f1ab",
+    "peak": 1,
+    "seed": 843929,
+    "video": "shelter_tir",
+    "source": {
+      "repo": "https://github.com/js13kGames/tir",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "release"
+        ]
+      }
+    ],
+    "minutes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
+    "id": "shelter_protect_the_base",
+    "name": "Protect the Base",
+    "genre": "Defense",
+    "unit": "gold",
+    "note": "The character moves toward targets. Earning gold requires landing the final blow. This run earned none.",
+    "game": "protect_the_base",
+    "kind": "local",
+    "duration": 600,
+    "record": "1459e52cfe458c54d8e44c8cef467d9ed380e3b6ce9915c51c58f1f54901bc83",
+    "peak": 0,
+    "seed": 853049,
+    "video": "shelter_protect_the_base",
+    "source": {
+      "repo": "https://github.com/js13kGames/protect-the-base",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 596,
+        "action": [
+          596,
+          "ArrowUp+Space"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "Space"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "Space"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "Space"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "Space"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "Space"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "Space"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "Space"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "Space"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "Space"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "Space"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "Space"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "Space"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "Space"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "Space"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "Space"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "Space"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "Space"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "Space"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "Space"
+        ]
+      }
+    ],
+    "minutes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "controller": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+    "backend": "27B local",
+    "release": "Shelter",
+    "clip": "observations"
+  },
+  {
     "id": "g2048",
     "name": "2048",
     "genre": "Tile puzzle",

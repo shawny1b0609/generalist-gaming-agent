@@ -1,73 +1,73 @@
-# How Kite works
+# How Shelter plays
 
-[Watch gameplay](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Results](RESULTS.md) · [Code](agent/)
+[Watch gameplay](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Code](agent/)
 
-## Decision path
+## From a brief to a command
+
+The general agent receives the objective, control descriptions, visible pixels, time and its own input state. It can read a score drawn on the screen. The evaluator keeps the official score separately.
 
 ```mermaid
 flowchart TD
-    A[Game brief and live screen] --> B{Public sample ID?}
+    A[Brief and current screen] --> B{Public example ID?}
     B -->|Yes| C[Sample solver]
-    B -->|No| D{Recognized interaction?}
-    D -->|Yes| E[Fast visual controller]
-    D -->|No| F[Vision-language model]
-    E -->|Cannot act| F
-    F -->|Direct command| G[Keyboard and mouse]
-    F -->|Write or revise| H[In-game control program]
-    H --> G
-    E --> G
-    C --> G
-    G -->|New observation| A
+    B -->|No| D[Identify controls and visible objects]
+    D --> E{Usable visual routine?}
+    E -->|Yes| F[Estimate movement and time an action]
+    E -->|No| G[Vision-language model]
+    G -->|Direct action| K[Keyboard and mouse]
+    G -->|Write or revise| H[Short control program]
+    H --> K
+    F --> K
+    C --> K
+    K -->|Next observation| A
 ```
 
-**What the agent sees.** The unfamiliar-game path uses the objective, control descriptions, visible pixels, elapsed time and the agent’s own input state. The external evaluator records native scores separately. A game may draw a score on screen.
+The game advances at 20 frames per second. Instructions take effect at the next four-frame boundary after arrival. A late reply can take effect further into the future. A sequence can contain shorter key and pointer actions. Sending `skip` lets the previous program continue. See the [competition overview](https://www.kaggle.com/competitions/generalist-gaming-agent/overview).
 
-**When it acts.** The game advances at 20 frames per second. Decisions land on a four-frame grid. A delayed reply reaches a later grid point. Sending `skip` leaves an unfinished input running. The policy can queue shorter steps in a sequence. See the [competition description](https://www.kaggle.com/competitions/generalist-gaming-agent/overview).
+### What changes a decision?
 
-**What changed.** Kite extends a public Qwen3.8-Flash-Next policy with fast visual routines. The router checks for interaction patterns before delegating to the general model. The model can issue direct actions or create and revise a program during play.
+| Question | Evidence and action | Source |
+|---|---|---|
+| What controls are available? | Read the brief and visible control hints. Compare actions against the controls described. | [Bindings](agent/assist/screen_bindings.py) · [Opening](agent/assist/opening_lesson.py) |
+| Where can I move? | Score allowed directions using relative positions, motion and nearby obstacles. | [Steering](agent/assist/rank_live.py) |
+| Can I reach a moving object? | Measure lane positions and compare arrival times. For a moving shot, include travel time. | [Catching](agent/assist/ordered_catch.py) · [Interception](agent/assist/intercept_motion.py) |
+| Is the round over? | Look for an ending and a compatible replay instruction before a retry. | [End screen](agent/assist/read_ending.py) |
+| What if the layout is unfamiliar? | The general model can act directly or revise a controller during play. | [Main notebook](agent/agent.ipynb) · [Routing](agent/assist/shared_response.py) |
 
-| Code | Role |
-|---|---|
-| [Router](agent/router.py) | Chooses sample solvers and orders the general controllers. |
-| [Precision controls](agent/precision_control.py) | Estimates a drag, matches shapes and selects card moves. |
-| [Slides and pointing](agent/relay_control.py) | Evaluates tile moves and coordinates aim with movement. |
-| [Repeated inputs](agent/sail_control.py) | Dispatches repeated taps, altitude, lanes and connected regions. |
-| [Notebook](agent/agent.ipynb) | Loads the model, manages planning, handles actions and starts evaluation. |
+The general model in submission `60171480` is Qwen3.8-Flash-Next (125B). The four distributed examples use separate upstream solvers selected by the supplied identifier. These examples contribute to the public score. Each official run yields an aggregate result, so a component's effect on a hidden game is unknown.
+
+### What was trained?
+
+Two small text models learn action requirements from labeled descriptions and generated variations. Their training data includes briefs from the four public games. A separate motion model estimates short-term collision risk. A direction model ranks alternative movements in randomized numerical exercises. Its training log records 35,860 updates and 2,350,120,960 sampled decisions. These are simulated movement choices. The [asset inventory](agent/assets.json) lists the training sources, run identifiers and file hashes.
 
 ## What the replays show
 
-[Session data](docs/data/games.json) includes the game source, seed, metric, per-minute best, original observation times and a digest of the source log.
+The [gallery data](docs/data/games.json) includes game sources, seeds, score units and hashes of the original logs. Titles have different scoring rules. Every session reports its own maximum, which can survive a restart.
 
-- **Full agent.** Nine external titles were played for 600 seconds each with the Kite policy enabled. Each title shows one selected session. The browser saved observations roughly every 30 seconds. The panel reports the latest non-skip command and the best value at the last completed minute.
-- **Input replay.** When available, the first 120 seconds were re-run using the recorded seed and effective input frames. The original minute scores match at 60 and 120 seconds. Small rendering differences remain. Checkpoints in the data file give the frame, byte match, mean absolute RGB channel difference and fraction of channels differing by more than 24. If inputs, scores or frames diverged materially, the gallery keeps the original stills.
-- **Control only.** Four other runs lasted 120 seconds each. They used the same fast modules with model fallback disabled. Here the video comes from the recorded observations. Actions that needed the model returned `skip`. PuttLab appears under both settings with different seeds. These two scores cannot isolate the effect of the model.
+- **Shelter** shows six separate ten-minute runs on external practice games. They use the local 27B backend and the controller identified in the [release manifest](agent/release.json). Each video uses the first 120 seconds of recorded observations. The stills cover all ten minutes. The plots use one run per title. This is development evidence. It does not measure performance on hidden games.
+- **Kite** archives nine ten-minute sessions from the previous best. Two clips were reconstructed by replaying timed inputs. Their minute scores match at 60 and 120 seconds. The other seven show the original stills. The data file records image comparisons for the reconstructions.
+- **Kite controls** archives four two-minute tests with model fallback disabled. The [previous release](https://github.com/shawny1b0609/generalist-gaming-agent/tree/kite-0.386) documents that setup.
 
-Video runs at five samples per game second. Missing observations hold the most recent image. The first available frame fills the initial gap. The displayed command summarizes the input sequence. The adjacent JSON contains its component inputs. Scores can keep their previous maximum after a restart.
+Videos show up to five observations per game second. Missing frames hold the previous observation. The first available image fills the initial gap. The input readout summarizes the last accepted command other than `skip`. The adjacent JSON contains the individual key and pointer inputs. The stills report the best value at the last completed minute.
 
-These are development games. A high score here does not establish transfer to hidden games. A flat line can mean stalled play, a completed game, or progress below the previous best.
+## Build the source
 
-## Build the notebooks
-
-Python 3.10+ and the standard library are sufficient to build and test the package.
+Use Python 3.10 or newer. Building and testing require only the standard library. These commands do not upload anything.
 
 ```bash
 python -m unittest discover -s tests
 python scripts/build.py --owner YOUR_KAGGLE_HANDLE
 ```
 
-This writes two private notebook configurations under the ignored `build/` directory. Building performs no uploads. Use an unused slug prefix with `--prefix` if necessary.
+The builder writes private notebook configurations for the GPU operators and agent, plus the source dataset under `build/source`. It assembles the 160 editable [Python files](agent/assist/) and updates the notebook's source checksum. The public export routes sample games by ID and omits the upstream copies of the competition briefs.
 
-1. Accept the [competition rules](https://www.kaggle.com/competitions/generalist-gaming-agent/rules) and obtain access to the sources in [release.json](agent/release.json). The notebooks expect the Kaggle SDK and the listed GPU, model, drafter and runtime packages.
-2. Run `build/operators` on Kaggle to precompile GPU operators. Keep its output attached to `build/agent`.
-3. Run `build/agent` offline on equivalent competition hardware. The startup report checks that the inference service is ready. The competition runs the agent to obtain scores.
-
-The export omits four sample-description prefixes and uses the public sample IDs. To restore the exact submitted file, supply the original [ozertuu v22 notebook](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) with the SHA-256 in the manifest.
+For a byte-for-byte comparison with the archived submission notebook, supply the unmodified [ozertuu v22 notebook](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) matching the SHA-256 in the manifest. This restores one upstream dispatch cell.
 
 ```bash
 python scripts/build.py --owner YOUR_KAGGLE_HANDLE --base path/to/v22.ipynb
 ```
 
-The builder replaces that one dispatch cell and reports whether the resulting notebook matches submission `59871243` byte for byte. The Kaggle owner and cache names are separate metadata. Matching the notebook does not guarantee a repeated score.
+**Scope of reproduction.** The source check covers notebook bytes and the auxiliary Python package. Running the complete policy also requires the competition SDK, the listed models, the operator cache and the ten files in [assets.json](agent/assets.json). The four project checkpoints, upstream weights and compiled runtimes are excluded from this repository. A fresh checkout alone cannot rerun the submitted policy. The generated metadata uses your own account for the source and asset datasets. Kaggle records notebook metadata separately from its source.
 
 ## Reproduce the figures
 
@@ -79,8 +79,4 @@ python figures/gen_fig_games.py
 python -m http.server 8000 --directory docs
 ```
 
-Open [the local gallery](http://localhost:8000). Each plot has a PNG preview and a vector PDF. The [ledger data](docs/data/results.json) contains only this team’s results and public aggregate statistics.
-
-## Attribution
-
-The model, general policy, sample solvers and external games have separate authors and licenses. See [credits](NOTICE.md).
+Open the [local gallery](http://localhost:8000). Each plot has a PNG preview and a vector PDF. The [ledger](docs/data/results.json) contains team observations and public aggregate statistics. See [credits and licenses](NOTICE.md) for attribution.

@@ -34,6 +34,22 @@ class ReleaseTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.assemble(folder/"agent/candidate.ipynb")
 
+    def test_auxiliary_input(self):
+        raw, info = build.source_bundle()
+        self.assertEqual(info, build.RELEASE["source_bundle"])
+        self.assertEqual(info["count"], len(json.loads(raw)["sources"]))
+        self.assertEqual(build.digest(raw), info["sha"])
+        self.assertEqual(build.digest((build.AGENT/"assets.json").read_bytes()),
+                         build.RELEASE["assets_sha256"])
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            build.build(folder, "example")
+            self.assertEqual(raw, (folder / "source" / info["file"]).read_bytes())
+            kernel = json.loads((folder / "agent/kernel-metadata.json").read_bytes())
+            self.assertEqual(kernel["dataset_sources"][-2:],
+                             ["example/gga-research-source", "example/gga-research-assets"])
+            self.assertFalse(any("shawnyib/" in x for x in kernel["dataset_sources"]))
+
     def test_rank_is_an_observation(self):
         trials, ranks = HISTORY["trials"], HISTORY["snapshots"]
         self.assertEqual(len(trials),len({x["id"] for x in trials}))
@@ -55,7 +71,7 @@ class ReleaseTest(unittest.TestCase):
             with self.subTest(game=g["id"]):
                 self.assertTrue((ROOT/"licenses"/(g["game"]+".txt")).exists())
                 self.assertRegex(g["record"],"^[a-f0-9]{64}$")
-                if g["kind"]=="agent":
+                if g["kind"] in ("agent","local"):
                     self.assertEqual(len(g["minutes"]),10)
                     self.assertEqual(g["minutes"],sorted(g["minutes"]))
                     self.assertEqual(g["minutes"][-1],g["peak"])
@@ -75,8 +91,15 @@ class ReleaseTest(unittest.TestCase):
                     self.assertEqual(tape["seed"],g["seed"])
                     self.assertEqual(tape["score"][-1][1],tape["peak"])
                     if g["kind"]=="control":
-                        self.assertEqual(tape["notebook"],build.RELEASE["sha256"])
+                        self.assertEqual(tape["notebook"],json.loads((SITE/"data/kite.json").read_bytes())["sha256"])
                         self.assertEqual(tape["peak"],g["peak"])
+                    elif g["kind"]=="local":
+                        self.assertEqual(g["controller"],build.RELEASE["policy"])
+                        self.assertEqual(g["release"],build.RELEASE["name"])
+                        self.assertEqual(tape["log_sha256"],g["record"])
+                        self.assertEqual(tape["peak"],g["minutes"][1])
+                        self.assertEqual(g["backend"],"27B local")
+                        self.assertTrue(all(0 <= f < 2400 for f in tape["images"]))
                     else:
                         self.assertEqual(g["replay"]["minutes"],g["minutes"][:2])
                         self.assertEqual(tape["peak"],g["minutes"][1])

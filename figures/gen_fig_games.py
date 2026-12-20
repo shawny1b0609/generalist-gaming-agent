@@ -22,37 +22,38 @@ def number(v):
 
 
 def render():
-    games = [g for g in json.loads((ROOT / "docs/data/games.json").read_bytes()) if g["kind"] == "agent"]
+    games = [g for g in json.loads((ROOT / "docs/data/games.json").read_bytes()) if g["kind"] == "local"]
     n = math.ceil(len(games)/3)
-    fig, axs = plt.subplots(n, 3, figsize=(10.2, 2.06*n + 1.6), squeeze=False)
-    fig.subplots_adjust(left=.069, right=.957, top=.81, bottom=.123, wspace=.32, hspace=.9)
-    fig.text(.062, .924, "Where did play stall?", fontsize=19, weight="bold")
-    fig.text(.062, .878, "Best value at each minute   /   One ten-minute session per game   /   Independent scales",
+    fig, axs = plt.subplots(n, 3, figsize=(10.8, 2.18*n + 1.82), squeeze=False)
+    fig.subplots_adjust(left=.069, right=.957, top=.772, bottom=.158, wspace=.32, hspace=.9)
+    fig.text(.062, .924, "Shelter in six practice games", fontsize=19, weight="bold")
+    fig.text(.062, .878, "Local 27B model   /   One ten-minute run per game   /   Each panel uses its own scoring scale",
              fontsize=10.4, color=MUTED)
     x = np.arange(1, 11)
     for ax, game in zip(axs.flat, games):
         y = np.array(game["minutes"])
         first = np.flatnonzero(y == y.max())[0]
-        ax.set_title(game["name"], loc="left", pad=12, weight="bold", fontsize=11)
+        ax.set_title(game["name"], loc="left", pad=12, weight="bold", fontsize=10.8)
         ax.text(0, 1.015, game["unit"].capitalize(), transform=ax.transAxes, color=MUTED, fontsize=8.5)
         ax.text(1, 1.152, number(y.max()), transform=ax.transAxes, ha="right", weight="bold",
                 fontsize=11.5, color=BLUE)
         ax.spines[:].set_visible(False)
         ax.set_xticks([1, 5, 10])
-        ax.set_yticks([0, y.max()])
+        ax.set_yticks([0, y.max()] if y.max() else [0])
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: number(v)))
         ax.set_xlim(.68, 10.3)
-        ax.set_ylim(0, max(1e-6, y.max()*1.18))
+        ax.set_ylim(-.06*max(1.,y.max()), max(1., y.max()*1.18))
         ax.tick_params(length=0, pad=4, labelsize=8)
         ax.set_axisbelow(True)
         ax.grid(axis="y", color=GRID, lw=.85)
         ax.fill_between(x, y, 0, step="post", color=BLUE, alpha=.07)
         ax.step(x, y, where="post", color=BLUE, lw=1.65)
         ax.scatter(x, y, s=18, c=BLUE, edgecolors="white", lw=.65, zorder=3)
-        ax.scatter([x[first]], [y[first]], s=48, c=ORANGE, marker="D", edgecolors="white", lw=.8, zorder=4)
+        if y.max() > 0:
+            ax.scatter([x[first]], [y[first]], s=48, c=ORANGE, marker="D", edgecolors="white", lw=.8, zorder=4)
     for ax in list(axs.flat)[len(games):]:
         ax.set_visible(False)
-    fig.text(.062, .044, "Orange diamond   /   First minute at the session best. The horizontal axis is elapsed game time in minutes.",
+    fig.text(.062, .044, "Orange diamond   /   First minute at a positive session best. Horizontal axes show minutes of game time.",
              fontsize=9.4, color=MUTED)
     for ext in ["png", "pdf"]:
         fig.savefig(ROOT / f"docs/figures/games.{ext}", dpi=300,

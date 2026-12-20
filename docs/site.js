@@ -19,7 +19,7 @@ function problem(err) {
   show("problem",true);
 }
 function thumb(game) {
-  return game.kind === "agent" ? "play/"+game.id+"/"+game.screens[5].frame+".jpg" : "play/"+game.id+".jpg";
+  return game.kind !== "control" ? "play/"+game.id+"/"+game.screens[5].frame+".jpg" : "play/"+game.id+".jpg";
 }
 function renderTable(mode) {
   const {trials,snapshots} = state.history;
@@ -99,7 +99,9 @@ async function view(clip) {
   selected("clip",clip); selected("stills",!clip);
   put("earlylabel",clip?"Best so far":"Last full min");
   put("story",g.note);
-  put("status",clip?(g.kind==="agent"?
+  const recorded = g.kind === "local";
+  put("status",clip?(recorded?
+    "Direct local recording with a 27B model. The Kaggle submission uses 125B.":g.kind==="agent"?
     "First two minutes reconstructed from logged inputs. Check the original observations for the entire run.":
     "Direct recording of Kite’s fast controller. The vision-language model was disabled."):
     "Original screen observations, roughly 30 seconds apart. Best value at the last completed minute.");
@@ -121,8 +123,8 @@ function activate(g) {
   for (const btn of el("library").children) btn.setAttribute("aria-pressed",String(btn.dataset.key===g.id));
   el("seek").max=(g.screens?.length || 1)-1;
   el("seek").value=0;
-  put("genre",g.genre); put("title",g.name);
-  put("bestlabel",g.kind==="agent"?"10 min best":"2 min best");
+  put("genre",(g.kind==="local"?"Shelter · Local 27B":g.kind==="agent"?"Kite · 125B":"Kite · Controls only")+"  /  "+g.genre); put("title",g.name);
+  put("bestlabel",g.kind==="control"?"2 min best":"10 min best");
   put("peak",fmt(g.peak)+" "+g.unit);
   put("seed","Seed "+g.seed);
   el("original").href=g.source.repo;
@@ -131,7 +133,7 @@ function activate(g) {
 }
 function library(mode, first) {
   const group=state.games.filter(g=>g.kind===mode);
-  selected("agent",mode==="agent");selected("control",mode==="control");
+  for (const id of ["local","agent","control"]) selected(id,mode===id);
   const box=el("library"); box.replaceChildren();
   el("choose").replaceChildren();
   el("choose").onchange=()=>activate(group.find(g=>g.id===el("choose").value));
@@ -162,9 +164,9 @@ async function boot() {
   put("asof","Kaggle snapshot  ·  "+date(last)+" UTC+8");
   put("counts",new Set(games.map(g=>g.game)).size+" games  ·  "+games.length+" sessions");
   const start=games.find(g=>location.hash==="#play-"+g.id);
-  library(start?.kind || "agent",start);
+  library(start?.kind || "local",start);
   renderTable("leaders");
-  for (const id of ["agent","control"]) el(id).onclick=()=>library(id);
+  for (const id of ["local","agent","control"]) el(id).onclick=()=>library(id);
   for (const id of ["leaders","runs","ranks"]) el(id).onclick=()=>renderTable(id);
   for (const id of ["clip","stills"]) el(id).onclick=()=>view(id==="clip").catch(problem);
   el("prev").onclick=()=>{el("seek").stepDown();frame();};

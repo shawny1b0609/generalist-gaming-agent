@@ -1,18 +1,18 @@
 {
-  "name": "Kite",
-  "submission": 59871243,
-  "sha256": "d8943f03fab0386fd367f4148b5bbbb9be709122ec4572fb83a77851b60bf532",
+  "name": "Shelter",
+  "submission": 60171480,
+  "sha256": "c1d9b905972a508fe702d930b63702c9da048d2df652c416e2018929497d37b8",
   "upstream_v22": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
-  "export_sha256": "4d832e8790ca835e8270b5925e41af4b3b1029ef0ed6378acdc7576c4bc32e86",
+  "export_sha256": "cff3221502602dd4793f43e51328a45638e8204b024f33bbe6a76e6921da2080",
   "operators_sha256": "c0043713e11c5d30bbc9e9a6c67d11d527c00bd0014456cdf8f945b56a8ec527",
   "cells": {
-    "sail_altitude.py": 33,
-    "sail_control.py": 34,
-    "sail_sites.py": 35,
-    "sail_lanes.py": 36,
-    "relay_control.py": 37,
-    "precision_control.py": 38,
-    "router.py": 39
+    "sail_altitude.py": 37,
+    "sail_control.py": 38,
+    "sail_sites.py": 39,
+    "sail_lanes.py": 40,
+    "relay_control.py": 41,
+    "precision_control.py": 42,
+    "router.py": 43
   },
   "kernel": {
     "language": "python",
@@ -32,5 +32,13 @@
       "generalist-gaming-agent"
     ],
     "machine_shape": "NvidiaRtxPro6000"
-  }
+  },
+  "dispatch_cell": 28,
+  "policy": "63394c0215fb2c0076544ac922bb059a546efdca1034c7077ee4914181efb1c9",
+  "source_bundle": {
+    "file": "gga-python-dbd9ac58f85c2d50.json",
+    "count": 160,
+    "sha": "dbd9ac58f85c2d509d4b30cc68eb4aa7e502d882cd028756d1c487e55c5f0b2b"
+  },
+  "assets_sha256": "14dda347f2e2445e6752f1ed8db1465c70fdf9e76475535d024c5513c71dbc40"
 }

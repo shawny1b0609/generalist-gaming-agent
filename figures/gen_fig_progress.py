@@ -32,6 +32,12 @@ def render():
     fig.text(.964, .934, f"{len(s)} snapshots   /   {dates[-1]:%d %b %Y, %H:%M} UTC+8",
              color=MUTED, fontsize=9.5, ha="right")
     fig.add_artist(plt.Line2D([.074, .964], [.886, .886], transform=fig.transFigure, c=LINE, lw=1))
+    improvements = np.flatnonzero(np.diff(score) > 0)
+    if len(improvements):
+        i = improvements[-1]
+        label = f"{score[i]:.3f}  →  {score[i+1]:.3f}"
+        fig.text(.798, .582, label, color=BLUE, fontsize=10, weight="bold")
+        fig.text(.798, .544, "Last public improvement", color=MUTED, fontsize=8.5)
     for top, y, title, color, marker, value, note in [
         (.765, score, "A    Best score", BLUE, "o", f"{score[-1]:.3f}", "public score"),
         (.402, ranks, "B    Team rank", ORANGE, "D", f"#{ranks[-1]:,}", f"of {end['teams']:,} teams")]:
@@ -41,7 +47,7 @@ def render():
         fig.text(.798, top-.083, value, color=color, fontsize=23, weight="bold")
         fig.text(.8, top-.125, note, color=MUTED, fontsize=10)
         if is_score:
-            ax.set_ylim(0, max(.46, y.max()*1.18))
+            ax.set_ylim(0, max(.49, y.max()*1.24))
             ax.set_yticks(np.arange(0, ax.get_ylim()[1], .2))
             ax.step(x, y, color=color, where="post", lw=1.8)
             ax.fill_between(x, y, 0, color=color, step="post", alpha=.065)

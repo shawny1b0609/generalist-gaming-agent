@@ -1,30 +1,28 @@
-# Kite · Generalist Gaming Agent
+# Shelter · Generalist Gaming Agent
 
-**Best public score 0.386** · [Watch 12 games](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and rank history](RESULTS.md) · [Reproduce the agent](METHOD.md#build-the-notebooks)
+**Kaggle public score 0.391** · [Watch the agent play](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Method](METHOD.md) · [Source](agent/)
 
-Kite plays browser games from a short brief and screen images. A vision-language model interprets unfamiliar tasks. Fast control programs handle repeated inputs while the game keeps moving.
+Shelter reads a game's objective and controls, then acts on the live screen. A click takes time to arrive. To defend a planet, for example, the agent estimates where a moving target will be when the shot reaches it. It can use the same idea to decide when to change lanes.
 
-| [Zero Volt X](https://shawny1b0609.github.io/generalist-gaming-agent/#play-agent_zero_volt_x) | [Klondike](https://shawny1b0609.github.io/generalist-gaming-agent/#play-agent_klondike) | [ShapeBlocks](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shapeblocks) |
-|:---:|:---:|:---:|
-| [![Arcade gameplay](docs/play/agent_zero_volt_x/4208.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-agent_zero_volt_x) | [![Solitaire table](docs/play/agent_klondike/10204.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-agent_klondike) | [![Dragging shapes](docs/play/shapeblocks.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shapeblocks) |
-| Full agent · 2,300 points | Full agent · 13 foundation cards | Controller only · 1,710 points |
+| [Intercept a moving target](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_blast_13kb) | [Change lanes](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_rainbow_dash) | [Collect and deliver](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_refuel_factory) |
+|---|---|---|
+| [![Defending a planet](docs/play/shelter_blast_13kb.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_blast_13kb) | [![Collecting items in three lanes](docs/play/shelter_rainbow_dash.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_rainbow_dash) | [![Flying back to the factory](docs/play/shelter_refuel_factory.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_refuel_factory) |
+| 381 hits | 32,900 points | 19 deliveries |
 
-These are external practice games. The gallery separates ten-minute agent sessions from two-minute tests of individual controls.
+These are ten-minute bests from local practice with a 27B model. The [gallery](https://shawny1b0609.github.io/generalist-gaming-agent/) includes timed inputs, footage of the first two minutes and observations from the entire run. It also shows where play stalled. In [Protect the Base](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_protect_the_base), the agent moved but earned no gold.
 
-## How Kite plays
+[![Six local sessions, scored separately by minute](docs/figures/games.png)](docs/figures/games.pdf)
 
-1. Read the goal, available controls and current screen.
-2. Try a fast routine when the description and visible layout fit. Kite adds drag geometry, card moves and shape matching.
-3. Otherwise let the 125B model act directly or write a controller that runs between planning calls.
+## Competition result
 
-The four public examples use separate solvers from the upstream notebook. [Architecture, sources and limitations](METHOD.md)
+Submission `60171480` used a 125B vision-language model with fast visual controls and separate solvers for the four public examples. It scored **0.391** on the [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard). We observed rank **476 of 3,198** on 20 December 2026 at 20:59 UTC. The previous personal best was 0.386.
 
-## What the evidence shows
+Only an improved official public score changes the featured agent. Each submission returns one aggregate score. We cannot attribute the difference to a particular game or component. Sixteen different games determine the private ranking.
 
-Kite scored **0.386** on the [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) in submission `59871243`. The private board uses 16 different games. A single public run cannot establish which change caused the gain.
+## Inspect the agent
 
-In **5 of 9** external sessions, the best value was already reached by minute six. Progress Knight kept improving through minute ten.
+- [Decision code](agent/assist/entry.py) and [notebook](agent/agent.ipynb)
+- [Build and verify the source](METHOD.md#build-the-source) · [Dependency inventory](agent/assets.json)
+- [All submissions and rank history](RESULTS.md) · [Credits and licenses](NOTICE.md)
 
-[![Native game scores by minute](docs/figures/games.png)](docs/figures/games.pdf)
-
-[Current notebook](agent/agent.ipynb) · [All trials](RESULTS.md) · [Credits and licenses](NOTICE.md)
+The repository includes the source and evaluation records. Model weights are separate. The build verifies the notebook and its Python inputs offline.

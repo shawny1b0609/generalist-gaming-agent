@@ -39,7 +39,7 @@ def compact(action):
     raise ValueError(tool)
 
 
-def export(src, target):
+def export(src, target, seconds=None):
     target.parent.mkdir(parents=True, exist_ok=True)
     log = src / "steps.jsonl"
     rows = [json.loads(s) for s in log.read_text("utf8").splitlines()]
@@ -48,6 +48,14 @@ def export(src, target):
         meta.update(best=meta["peak"], clock=[{"time": e["t"], "best": e["best"]} for e in meta["history"]])
     end = round(meta["episode"]["elapsed_s"] * FPS)
     assert meta["episode"]["status"] == "ok" and end > 0
+    if seconds is not None:
+        if not 0 < seconds * FPS <= end:
+            raise ValueError("Clip length outside the recording")
+        end = seconds * FPS
+        meta["clock"] = [v for v in meta["clock"] if round(v["time"] * FPS) <= end]
+        if not meta["clock"]:
+            raise ValueError("No score observed during clip")
+        meta["best"] = meta["clock"][-1]["best"]
     events = []
     for row in rows:
         verdict = row["verdict"]
@@ -55,7 +63,7 @@ def export(src, target):
             events.append([verdict["frame"], compact(row["action"])])
     with zipfile.ZipFile(src / "frames.zip") as images:
         frames = {int(Path(n).stem): n for n in images.namelist() if n.endswith(".jpg")}
-        indices = sorted(frames)
+        indices = sorted(f for f in frames if f < end)
         assert indices and 0 <= indices[0] <= STRIDE
         target.with_suffix(".jpg").write_bytes(images.read(frames[indices[len(indices) // 8]]))
         args = ["ffmpeg", "-v", "error", "-y", "-threads", "2", "-f", "image2pipe",
@@ -86,5 +94,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("destination", type=Path, help="basename without extension")
+    p.add_argument("--seconds", type=int, help="Keep the opening portion of a longer recording")
     a = p.parse_args()
-    export(a.run, a.destination)
+    export(a.run, a.destination, a.seconds)

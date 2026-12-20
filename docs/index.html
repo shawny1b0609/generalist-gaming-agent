@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="See how Kite plays unfamiliar browser games. Inspect real actions, score histories and public Kaggle results.">
-  <title>Kite · Generalist Gaming Agent</title>
+  <meta name="description" content="Explore Shelter’s controller in six local games. Watch game footage, inspect timed inputs and track the public Kaggle score.">
+  <title>Shelter · Generalist Gaming Agent</title>
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
 </head>
@@ -18,11 +18,11 @@
   <section class="intro">
     <div>
       <p class="kicker">Kaggle · Generalist Gaming Agent</p>
-      <h1>Kite</h1>
-      <p class="deck">How does one agent play unfamiliar games? Kite reads the rules, watches the screen and turns its decisions into keyboard and mouse inputs.</p>
+      <h1>Shelter</h1>
+      <p class="deck">How do you hit something that moves before a click takes effect? Shelter estimates where it will be, then checks the next screen.</p>
     </div>
     <div class="metrics">
-      <div><span>Best public score</span><strong id="score">0.386</strong></div>
+      <div><span>Best public score</span><strong id="score">0.391</strong></div>
       <div><span>Public rank</span><strong id="rank">—</strong></div>
       <small id="asof">Loading the latest recorded snapshot…</small>
     </div>
@@ -31,13 +31,14 @@
     <div class="sectionhead"><h2>Watch the agent play</h2><span id="counts"></span></div>
     <div class="theater">
       <aside><div class="switch" aria-label="Choose a session type">
-        <button type="button" id="agent" aria-pressed="true">Full agent</button>
-        <button type="button" id="control" aria-pressed="false">Control only</button>
+        <button type="button" id="local" aria-pressed="true">Shelter</button>
+        <button type="button" id="agent" aria-pressed="false">Kite</button>
+        <button type="button" id="control" aria-pressed="false">Kite controls</button>
       </div><label class="compact">Game <select id="choose"></select></label><div class="library" id="library"></div></aside>
       <div class="viewer">
-        <div class="viewerhead"><div><span class="label" id="genre"></span><h3 id="title">Zero Volt X</h3></div>
+        <div class="viewerhead"><div><span class="label" id="genre"></span><h3 id="title">Blast 13 Kilobytes</h3></div>
           <div class="peak"><span class="label" id="bestlabel">Session best</span><b id="peak"></b></div></div>
-        <div class="tabs" id="tabs"><button id="clip" type="button">Two-minute replay</button><button id="stills" type="button">Original observations</button></div>
+        <div class="tabs" id="tabs"><button id="clip" type="button">First two minutes</button><button id="stills" type="button">Original observations</button></div>
         <div class="screen">
           <video id="film" controls playsinline muted preload="metadata" aria-label="Gameplay with the input log below"></video>
           <img hidden id="still" alt="Original observation from the recorded game">
@@ -56,19 +57,19 @@
         <div class="source"><a id="original">Game source ↗</a><a id="evidence">Run data ↗</a><span id="seed"></span></div>
       </div>
     </div>
-    <p class="sub">External practice games only. Each title has its own scoring unit. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md#what-the-replays-show">How the recordings were made ↗</a></p>
+    <p class="sub">Shelter runs here use a 27B local model. The official submission uses 125B. These external games each have their own scoring unit. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md#what-the-replays-show">How the recordings were made ↗</a></p>
   </section>
   <section id="method">
-    <p class="kicker">Inside Kite</p>
+    <p class="kicker">Inside Shelter</p>
     <h2>From a brief to an action</h2>
     <div class="steps">
       <article><span>01</span><h3>Read the task</h3><p>The game gives a goal and controls. The agent sees pixels, elapsed time and the state of its own inputs.</p></article>
-      <article><span>02</span><h3>Choose a controller</h3><p>A fast routine handles familiar patterns such as tile slides or dragging. Otherwise a vision-language model can act directly or write a short controller.</p></article>
-      <article><span>03</span><h3>Check the next frame</h3><p>Commands take effect on a 200 ms grid. The agent can keep an unfinished input running and revise its plan after seeing the result.</p></article>
+      <article><span>02</span><h3>Choose a controller</h3><p>Fast routines predict motion, select lanes or line up a shot. A vision-language model can also act directly or write a short controller.</p></article>
+      <article><span>03</span><h3>Check the next frame</h3><p>Inputs start on a 200 ms grid. Shelter checks visible movement and can adjust an estimate or retry after a confirmed game over.</p></article>
     </div>
     <p class="sub">The four public examples have separate scripted solvers. The gallery uses the path for unfamiliar games. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md">Method and limitations ↗</a></p>
-    <figure><a href="figures/games.pdf"><img loading="lazy" alt="Best native game value at each of ten minutes for nine external games" src="figures/games.png"></a>
-    <figcaption>Click the figure for a vector PDF. One session per title. A flat line means the recorded best did not improve.</figcaption></figure>
+    <figure><a href="figures/games.pdf"><img loading="lazy" alt="Best game value at each minute for six local Shelter sessions" src="figures/games.png"></a>
+    <figcaption>Six ten-minute Shelter sessions with the local backend. The defense run ends with zero gold. Click the figure for a vector PDF.</figcaption></figure>
   </section>
   <section id="record">
     <p class="kicker">Competition record</p>

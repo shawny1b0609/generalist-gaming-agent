@@ -4,11 +4,13 @@ Original additions by shawnYiB are available under the [MIT license](LICENSE). T
 
 ## Policy
 
-Kite adapts [GGA Agent v22](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) by Ertuğrul Özer. The public notebook code retains the [Apache License 2.0](licenses/Apache-2.0.txt) and the credits in the notebooks. Our changes cover the offline operator setup, numeric-key parsing, visual controllers, routing, startup checks and the export of the sample dispatch by ID.
+Shelter builds on Kite and adapts [GGA Agent v22](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) by Ertuğrul Özer. The public notebook code retains the [Apache License 2.0](licenses/Apache-2.0.txt) and the credits in the notebooks. Our changes cover the offline operator setup, numeric-key parsing, visual controllers, input selection, motion prediction, startup checks and the export of the sample dispatch by ID.
 
 The notebook builds on [QwenFN](https://www.kaggle.com/code/nihilisticneuralnet/gga-qwenfn-agent), [Thinking Coach, Fast Actor](https://www.kaggle.com/code/kindasomethin/gga-0-399-thinking-coach-fast-actor), [Tong Hui Kang’s sample solvers](https://www.kaggle.com/code/huikang/gga-public-solver) and the [digit-key study](https://www.kaggle.com/code/goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388).
 
 Qwen3.8-Flash-Next weights remain subject to the Qwen Community License 1.0. The setup uses Intel quantization, the Albucino drafter, dfranzen’s packaging and SGLang wheels, and a Python build supplied by carsonrodrigues. The [manifest](agent/release.json) identifies these separately obtained dependencies. No weights, compiled GPU cache, Kaggle competition data or SDK are distributed here.
+
+Shelter’s [asset inventory](agent/assets.json) lists all required files and their checksums. It references the [all-MiniLM-L6-v2 encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [PaddleOCR models distributed through RapidAI](https://github.com/RapidAI/RapidOCR/blob/main/python/MODEL_LICENSES.md) under Apache 2.0, and [ONNX Runtime](https://github.com/microsoft/onnxruntime) under MIT. The checkpoints and runtime files remain outside the repository.
 
 ## Games
 
@@ -16,6 +18,12 @@ External practice environments came from the [GGA Practice Pack](https://www.kag
 
 | Game and upstream source | Terms |
 |---|---|
+| [Blast 13 Kilobytes](https://github.com/js13kGames/blast-13-kilobytes) | [MIT](licenses/blast_13kb.txt) |
+| [Rainbow Dash](https://github.com/js13kGames/rainbow-dash) | [MIT](licenses/rainbow_dash.txt) |
+| [Refuel the Factory](https://github.com/js13kGames/refuel-the-factory) | [MIT](licenses/refuel_factory.txt) |
+| [A Lovely Day for a Drive](https://github.com/js13kGames/its-a-lovely-day-for-a-drive) | [MIT](licenses/lovely_drive.txt) |
+| [TIR](https://github.com/js13kGames/tir) | [MIT](licenses/tir.txt) |
+| [Protect the Base](https://github.com/js13kGames/protect-the-base) | [MIT](licenses/protect_the_base.txt) |
 | [2048](https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc) | [MIT](licenses/g2048.txt) |
 | [Black Hole Square](https://github.com/Quinten/black-hole-square/tree/4a760a0f3d182c833e345937a0fe4b7704afd737) | [MIT](licenses/black_hole_square.txt) |
 | [Canvas Cruiser](https://github.com/v-p-m/canvas-cruiser/tree/586daa15006f531abfbbb45ca2754bb1209a99f5) | [MIT](licenses/canvas_cruiser.txt) |

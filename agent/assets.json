@@ -1,0 +1,118 @@
+{
+  "assets": [
+    {
+      "file": "gga-f42c0fbd294d95ea-PP-OCRv6_det_tiny.onnx",
+      "role": "PP-OCRv6_det_tiny.onnx",
+      "sha256": "f42c0fbd294d95eac1a550e131b277dac97462c8025fa4b6c3cec1b7894bd3d5",
+      "origin": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6/det/PP-OCRv6_det_tiny.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "gga-e16e242de5937ad9-PP-OCRv6_rec_tiny.onnx",
+      "role": "PP-OCRv6_rec_tiny.onnx",
+      "sha256": "e16e242de5937ad92609223f19bc2aff3727ee40b095f996907c24749bad251b",
+      "origin": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6/rec/PP-OCRv6_rec_tiny.onnx",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "gga-9c7c188fb503d107-broad.pt",
+      "role": "broad.pt",
+      "sha256": "9c7c188fb503d10736dc41862b51949281fad2a8cc4c7cabe9235c5c9d6f5ca9",
+      "origin": "Project training",
+      "task": "meaning",
+      "run": "broadA",
+      "run_sha256": "240e145259bda2c220d8b6f62dea77da10c09f2ecea24159665ad31b7400e1d9",
+      "briefs": 83,
+      "generated": 1489
+    },
+    {
+      "file": "gga-53aa51172d142c89-model.safetensors",
+      "role": "model.safetensors",
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "origin": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    {
+      "file": "gga-1dc56ed1f9e110a6-panelnotice.txt",
+      "role": "panelnotice.txt",
+      "sha256": "1dc56ed1f9e110a67c8831e71e7690ad5a78bd69732a232d01d180f6b54fc635",
+      "origin": "Project attribution file with upstream licenses and hashes"
+    },
+    {
+      "file": "gga-02ea12a28c069ea8-panelruntime.whl",
+      "role": "panelruntime.whl",
+      "sha256": "02ea12a28c069ea8510093d95a7f6ff8126bfd9fc5c0d3381c03b80fb2b424ba",
+      "origin": "https://files.pythonhosted.org/packages/92/74/1f7c51522822e93aa91f633ebcd75688e2deebeca5901b2e6da8a8c5ad7c/onnxruntime-1.32.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "license": "MIT"
+    },
+    {
+      "file": "gga-87bd93e35d35be29-route.pt",
+      "role": "route.pt",
+      "sha256": "87bd93e35d35be29599b67969bb339c454b9c38da0f9f0c7443f18ec28d358de",
+      "origin": "Project training",
+      "task": "direction choice",
+      "run": "rankRouteB",
+      "step": 35860,
+      "decisions": 2350120960,
+      "training_code": {
+        "steering_range": "761214072828f48441af473593dcb8c2a3a6fcac5186a79d9c64aa20fac5d970",
+        "steering_core": "1c24e5bda385e427f980ebc94742757aba41810a873e7a76b77cf8676546905d",
+        "fit_steering": "d30044033fefa1472520019774ebea3612cfd3337c95820d7ea2262c86ab473f",
+        "route_candidates": "1b3f79301c77b33681c0b93bd0efac9fe95fec52a9c234d048e9e311896f5c69",
+        "route_course": "0fef542c64d32cdeec78cc5688af4e1cc18bd100ce86bacd32dcf45d31b61b46",
+        "route_uncertain": "30ca1a84f3840e8434f56592b843bb989de724609eae1edbfdab5d115cd053e2",
+        "fit_route": "7d4b287de26f98b945e2dd1400ee008df3e66a0fe9ffc0c3ef849d24061c3cb1"
+      },
+      "numeric_domain": "uncertain",
+      "run_sha256": "30c604a1f765ad4111fdf0d3b874d3c91d47251c8a2b151a00f8dbe5da7d92f7"
+    },
+    {
+      "file": "gga-047dd60900a240c9-safety.pt",
+      "role": "safety.pt",
+      "sha256": "047dd60900a240c9ed0d7dce694cadc001ab1d912fefd501f7fa4620ed6892bd",
+      "origin": "Project training",
+      "task": "safety",
+      "run": "coastPilot",
+      "run_sha256": "36e041548f5b181349167841a686125b05e7d656ff0f1b5301ffd3101f3e75d7"
+    },
+    {
+      "file": "gga-be50c3628f2bf5bb-tokenizer.json",
+      "role": "tokenizer.json",
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "origin": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    {
+      "file": "gga-10c2b7dda9017c4e-words.pt",
+      "role": "words.pt",
+      "sha256": "10c2b7dda9017c4e19f86fe2181429715f54b23cc9b5e07f9daffb676beda29a",
+      "origin": "Project training",
+      "task": "meaning",
+      "run": "wordsA",
+      "run_sha256": "822eab668d334ac011bd28f51d9163f781f4feff790de186258d779bcf71788f",
+      "briefs": 83,
+      "generated": 14045
+    }
+  ],
+  "text_model": {
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "attribution": "Sentence Transformers all-MiniLM-L6-v2, Apache License 2.0. Files unchanged.",
+  "training": {
+    "meaning": "Manually annotated action requirements for the four competition sample briefs, external practice environments and project-authored descriptions with synthesized variants.",
+    "safety": "Randomized numerical motion exercises without game assets. Short-term collision labels for legal movements at multiple durations.",
+    "route": "Local coordinate-only practice with randomized dynamics, contact geometry, obstacle groups and delivery. Reward is improvement to best streak. No commercial game data or game assets."
+  },
+  "references": {
+    "practice": "https://github.com/TencentARC/Player-1/tree/be3ee399bb351d5a1b05ed8ad6af1dd727f57ff9",
+    "game_collection": "https://github.com/gameworld-project/GameWorld-Games/tree/e5ddb16df85b91a1d17bb0577621cc7c5e65d738",
+    "public_briefs": "https://www.kaggle.com/competitions/generalist-gaming-agent/data",
+    "native": "https://github.com/kenjyoung/MinAtar",
+    "platforms": "https://github.com/openai/procgen",
+    "browser_examples": [
+      "https://github.com/instai4/SPACE-SHOOTER/tree/c5458955b8b93cae38069c54acfa965562647696",
+      "https://github.com/SauerNinja/StickTD/tree/b3a0828b5ed31f77122300a28ee42eed63391a3d",
+      "https://github.com/ondras/sleeping-beauty/tree/a2c14527bb40779ec18905388619c102b012f306",
+      "https://github.com/zebiv-code/lemonade/tree/0ae2720055e095395fb3589255814be7b8eec2a8"
+    ]
+  }
+}
