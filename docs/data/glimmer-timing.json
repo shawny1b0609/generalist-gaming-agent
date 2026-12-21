@@ -1,0 +1,108 @@
+{
+  "game": "Ghost Catch",
+  "unit": "points",
+  "fps": 20,
+  "description": "Single-game timing trials. Each group shares a seed and a time budget. A delay of zero means a direct click. The delayed variants predict the new target position at the click frame. Direct clicks near a boundary are counted separately.",
+  "short_trials": [
+    {
+      "seed": 893744,
+      "seconds": 154,
+      "delay_ms": 0,
+      "score": 675,
+      "scheduled_actions": 678,
+      "direct_fallback": 0,
+      "first_screen_sha256": "f96815abc3f709c9d3a472f2cdd037f5e179b01a91271ec69b656d4561b7f1bc",
+      "log_sha256": "b31b911aeebb32d427f829089c12495d0df9b8122e239239a7ee9da7852395c0"
+    },
+    {
+      "seed": 893744,
+      "seconds": 154,
+      "delay_ms": 50,
+      "score": 1527,
+      "scheduled_actions": 707,
+      "direct_fallback": 0,
+      "first_screen_sha256": "f96815abc3f709c9d3a472f2cdd037f5e179b01a91271ec69b656d4561b7f1bc",
+      "log_sha256": "bc959dbae33a36b0414e91dcb3b74eba093e31ba3098eb6b7d6a3326c9e34ffb"
+    },
+    {
+      "seed": 893744,
+      "seconds": 154,
+      "delay_ms": 100,
+      "score": 1627,
+      "scheduled_actions": 714,
+      "direct_fallback": 0,
+      "first_screen_sha256": "f96815abc3f709c9d3a472f2cdd037f5e179b01a91271ec69b656d4561b7f1bc",
+      "log_sha256": "abe5121eac6abd874966e8e89b0fcb241e90b6ef206e457eb80e0880c05ff4a9"
+    },
+    {
+      "seed": 399145,
+      "seconds": 141,
+      "delay_ms": 0,
+      "score": 639,
+      "scheduled_actions": 613,
+      "direct_fallback": 0,
+      "first_screen_sha256": "fda5b023e2bb7336d920debf160b572a7aa00357ca665d8a40690d43f955d5ad",
+      "log_sha256": "d1352bae34bfcfc181bdd27fe255de3926f7a18a1ed1ba747ec16e5ce948eee0"
+    },
+    {
+      "seed": 399145,
+      "seconds": 141,
+      "delay_ms": 50,
+      "score": 1419,
+      "scheduled_actions": 637,
+      "direct_fallback": 0,
+      "first_screen_sha256": "fda5b023e2bb7336d920debf160b572a7aa00357ca665d8a40690d43f955d5ad",
+      "log_sha256": "a0d4470c4fe1835216b58919d7f4789b2fe4059d9da271479ceb2aa0ed525e6e"
+    },
+    {
+      "seed": 399145,
+      "seconds": 141,
+      "delay_ms": 100,
+      "score": 1593,
+      "scheduled_actions": 654,
+      "direct_fallback": 0,
+      "first_screen_sha256": "fda5b023e2bb7336d920debf160b572a7aa00357ca665d8a40690d43f955d5ad",
+      "log_sha256": "e40da2d5b5c3a29cf8ad78233fcd4517dfd2975c594f66aed09c0fc3f8c887d8"
+    },
+    {
+      "seed": 912546,
+      "seconds": 141,
+      "delay_ms": 0,
+      "score": 753,
+      "scheduled_actions": 624,
+      "direct_fallback": 0,
+      "first_screen_sha256": "089316201bfce25c12b63e21cd7c7a1721560cd9ed066fcc6b8467ee99e9ef3e",
+      "log_sha256": "1760b7815081008ef2c0b95dedda7dd1f1d80a71e76865838776f6526d26fb8f"
+    },
+    {
+      "seed": 912546,
+      "seconds": 141,
+      "delay_ms": 50,
+      "score": 1443,
+      "scheduled_actions": 626,
+      "direct_fallback": 1,
+      "first_screen_sha256": "089316201bfce25c12b63e21cd7c7a1721560cd9ed066fcc6b8467ee99e9ef3e",
+      "log_sha256": "4732ebb50b2da02c8e350a5ace7cc50c0570f5c66ef00820b42aa3075e00d48c"
+    },
+    {
+      "seed": 912546,
+      "seconds": 141,
+      "delay_ms": 100,
+      "score": 1467,
+      "scheduled_actions": 646,
+      "direct_fallback": 2,
+      "first_screen_sha256": "089316201bfce25c12b63e21cd7c7a1721560cd9ed066fcc6b8467ee99e9ef3e",
+      "log_sha256": "8ac7aa544dc3ed8849f2b834387fb7f961073753591b1f5eb3f5ce99d9f93cc2"
+    }
+  ],
+  "local_release_run": {
+    "seed": 768114,
+    "seconds": 600,
+    "delay_ms": 50,
+    "score": 1581,
+    "scheduled_actions": 2698,
+    "direct_fallback": 1,
+    "first_screen_sha256": "6c3b834e00d6a8fa3e0741adc4f138a3c59f3f04a005747225540cbd0caf3d71",
+    "log_sha256": "3f080ea5b2015d37c9918b15436873b1debcedf4bacb3cc7cd2c3272b8aea0ce"
+  }
+}

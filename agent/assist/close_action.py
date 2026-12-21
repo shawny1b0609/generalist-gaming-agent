@@ -100,7 +100,13 @@ class Approach:
         way=(np.abs(v)>.65*jump)*np.sign(v)
         down=keys(way,self.layout)
         use=[self.button]if attack else []
-        if self.rule in ('chase','return','patrol','drive','firm') and t=='edge':
+        if self.rule in ('again','early','save','lead','respond','along','sideways') and t=='edge':
+            from .contact_rescue import rescue
+            sequence,attack=rescue(self,obs,data)
+        elif self.rule in ('post','gap','touch','side','press','meet') and t=='edge':
+            from .hold_line import station
+            sequence,attack=station(self,obs,data)
+        elif self.rule in ('chase','return','patrol','drive','firm') and t=='edge':
             from .arrive import intercept
             sequence,attack=intercept(self,obs,data)
         elif self.rule in ('brace','anchor','push','ahead','wait') and t=='edge':

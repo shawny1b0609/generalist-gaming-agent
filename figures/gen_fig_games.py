@@ -23,10 +23,13 @@ def number(v):
 
 def render():
     games = [g for g in json.loads((ROOT / "docs/data/games.json").read_bytes()) if g["kind"] == "local"]
+    current = json.loads((ROOT / "agent/release.json").read_bytes())["name"]
+    games = [g for g in games if g["release"] == current]
     n = math.ceil(len(games)/3)
     fig, axs = plt.subplots(n, 3, figsize=(10.8, 2.18*n + 1.82), squeeze=False)
-    fig.subplots_adjust(left=.069, right=.957, top=.772, bottom=.158, wspace=.32, hspace=.9)
-    fig.text(.062, .924, "Shelter in six practice games", fontsize=19, weight="bold")
+    fig.subplots_adjust(left=.07, right=.957, top=.80 if n>2 else .772, bottom=.133 if n>2 else .158,
+                        wspace=.34, hspace=.92)
+    fig.text(.062, .924, f"{current} in {len(games)} practice games", fontsize=19, weight="bold")
     fig.text(.062, .878, "Local 27B model   /   One ten-minute run per game   /   Each panel uses its own scoring scale",
              fontsize=10.4, color=MUTED)
     x = np.arange(1, 11)
@@ -53,7 +56,7 @@ def render():
             ax.scatter([x[first]], [y[first]], s=48, c=ORANGE, marker="D", edgecolors="white", lw=.8, zorder=4)
     for ax in list(axs.flat)[len(games):]:
         ax.set_visible(False)
-    fig.text(.062, .044, "Orange diamond   /   First minute at a positive session best. Horizontal axes show minutes of game time.",
+    fig.text(.062, .044, "Horizontal axes show game minutes. Orange diamonds mark the first minute when the final best score was reached.",
              fontsize=9.4, color=MUTED)
     for ext in ["png", "pdf"]:
         fig.savefig(ROOT / f"docs/figures/games.{ext}", dpi=300,

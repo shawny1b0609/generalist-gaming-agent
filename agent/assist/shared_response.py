@@ -49,7 +49,7 @@ class Response:
             attack=in_reach(self.book,obs.info)
             if attack:
                 self.op='approach'
-                self.scene_roles=Approach(self.book.active,attack,self.stats,'firm')
+                self.scene_roles=Approach(self.book.active,attack,self.stats,'lead' if getattr(self,'intercept_course',False) else 'firm')
                 self.stats['request']=self.op
                 return
         if getattr(self,'cross',False):
@@ -232,6 +232,9 @@ class Response:
 def install(e,path,variant='learn'):
     from .response_sets import components
     features=components(variant)
+    if 'visible_queries'in features:
+        from query_palette import install as visible_queries
+        visible_queries(e)
     if 'entry_gate' in features:
         # The local engine has defined the dispatcher already. The competition
         # notebook defines it later, and calls this factory in a separate cell.
@@ -242,6 +245,15 @@ def install(e,path,variant='learn'):
                 from .map_pointer import guided
                 guided('camera'in features)
             wrapped=entry(base,path,mode,'later_click'in features)
+            if 'identify_inputs'in features:
+                from .use_discoveries import attach as explore
+                wrapped=explore(wrapped)
+            if 'steer_road'in features:
+                from .road_guide import attach as steer
+                wrapped=steer(wrapped)
+            if 'observed_passage'in features:
+                from .coupled_controls import attach as follow_course
+                wrapped=follow_course(wrapped)
             if 'line_of_fire'in features:
                 from .ranged_offer import attach as combat
                 wrapped=combat(wrapped)
@@ -287,6 +299,45 @@ def install(e,path,variant='learn'):
             if 'on_off' in features:
                 from .switch_move import attach as activate
                 wrapped=activate(wrapped)
+            if 'free_steering'in features:
+                from .area_steering import attach as use_motion
+                setting='patchoutcomeoncelaststream' if 'learn_contact'in features else 'patch'
+                if 'aligned_flow'in features:setting+='smooth'
+                wrapped=use_motion(wrapped,setting,'calibrate_step'in features)
+            if 'read_families'in features:
+                from .collect_scene import attach as load_inventory
+                test='witness' if 'ground_player'in features else ''
+                if 'bigger_impulse'in features:test+='wide'
+                if 'late_verification'in features:test+='ondoubt'
+                if 'region_return'in features:test+='region'
+                if 'market'in features:test+='price'
+                if 'measured_return'in features:test+='neutralbordersafe'
+                if 'keep_actor'in features:test+='keepbody'
+                if 'seek_new'in features:test+='newlook'
+                if 'cause_meter'in features:test+='effect'
+                if 'resource_level'in features:test+='supply'
+                if 'side_trip'in features:test+='budget'
+                if 'seek_often'in features:test+='earlylook'
+                wrapped=load_inventory(wrapped,e.MANAGER,'batch' if 'one_question'in features else 'pieces',
+                                       'return_only'in features,'check_transport'in features,test)
+            if 'vertical_button'in features:
+                from .vertical_offer import attach as vertical_button
+                wrapped=vertical_button(wrapped,path,'fixed_impulse'not in features,'inset' in features,existing='keep_timing'in features)
+            if 'late_return' in features:
+                from .visible_return import attach as when_stuck
+                wrapped=when_stuck(wrapped,path)
+            if 'clock' in features:
+                from .rendezvous import attach as timed
+                wrapped=timed(wrapped,path)
+            if 'angle' in features:
+                from .sight_drag import attach as aim_before_release
+                wrapped=aim_before_release(wrapped,path)
+            if 'route_click' in features:
+                from .click_route import attach as choose_routes
+                wrapped=choose_routes(wrapped,path,'timed_route' in features)
+            if 'hit_field' in features:
+                from .hit_field import attach as hit_moving
+                wrapped=hit_moving(wrapped,path,'click_effect'in features,'hover_reveal'in features)
             return wrapped
         e.add_entry_control=add_entry_control
         if hasattr(e,'Repeated'):e.Repeated=e.add_entry_control(e.Repeated)
@@ -305,6 +356,7 @@ def install(e,path,variant='learn'):
             self._prior_hold=None
             self.reaction=Response(path,variant)
             self.reaction.approach='approach' in features
+            self.reaction.intercept_course='intercept_course'in features
             self.reaction.cross='across' in features
             self.reaction.relearn='relearn_speed'in features
             self.reaction.relearn_in_place='relearn_in_place'in features
@@ -527,6 +579,9 @@ def install(e,path,variant='learn'):
     if 'active_start' in features:
         from .active_start import attach as active_opening
         active_opening(e)
+    if 'entry_limit'in features:
+        from .entry_budget import attach as bound_opening
+        bound_opening(e)
     if 'next_turn' in features:
         from advance_turn import attach as take_turn
         Supported=take_turn(e,Supported)
@@ -566,4 +621,13 @@ def install(e,path,variant='learn'):
     if 'fit_option' in features:
         from skill_tuning import attach as learn_option
         Supported=learn_option(Supported,path,'ongoing' in features)
+    if 'scope_inputs' in features:
+        from .command_scope import install as scoped_control
+        Supported=scoped_control(e,Supported)
+    if 'intentional_tap'in features:
+        from intentional_tap import attach as separate_presses
+        separate_presses(e)
+    if 'need_response'in features:
+        from point_query import attach as add_lookup
+        Supported=add_lookup(e,Supported,'point_search'in features)
     e.MODEL_AGENT=Supported

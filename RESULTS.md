@@ -1,6 +1,6 @@
 # Kaggle results
 
-**Shelter · 0.391**  ·  2026-12-21 04:59 UTC+8  ·  Public rank **476 / 3,198**
+**Glimmer · 0.394**  ·  2026-12-21 20:31 UTC+8  ·  Public rank **426 / 3,250**
 
 [Agent and gameplay](README.md) · [Data](docs/data/results.json) · [Live leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard)
 
@@ -14,6 +14,7 @@ Points show archived leaderboard snapshots. Lines connect observations. Times ar
 
 | Agent | Score | Change | First observed rank |
 |---|---:|---|---:|
+| Glimmer | 0.394 | Move the pointer to reveal faint targets before clicking. Exclude moving counters. | 426 / 3,250 |
 | Shelter | 0.391 | Calibrate lane positions and check whether a moving threat is in range. | 476 / 3,198 |
 | Kite | 0.386 | Add drag geometry, card moves and shape matching. | 419 / 2,682 |
 | Sail | 0.376 | Pair a 125B model with four fast control routines. | 592 / 2,640 |
@@ -27,6 +28,9 @@ Bold entries set a new public best. Unscored runs are labeled. A single run cann
 
 | Submitted | Run | Score | Change | ID |
 |---|---|---:|---|---:|
+| 2026-12-21 14:21 | **Glimmer** | 0.394 | Move the pointer to reveal faint targets before clicking. Exclude moving counters. | 60203946 |
+| 2026-12-21 10:21 | Leadmark | 0.375 | Predict where a clickable target will be when the input arrives. | 60195163 |
+| 2026-12-21 08:00 | Rejoin | 0.364 | Recheck the end of a round and look for new targets after unloading. | 60188745 |
 | 2026-12-20 22:55 | **Shelter** | 0.391 | Calibrate lane positions and check whether a moving threat is in range. | 60171480 |
 | 2026-12-20 20:29 | Passage B | 0.372 | Recheck motion estimates, controls and running jumps during play. | 60166237 |
 | 2026-12-20 16:36 | Inlet | 0.381 | Add screen-based restart checks, item capacity and keyboard flight controls. | 60157604 |
@@ -64,6 +68,15 @@ Ranks belong to the team at the time of each snapshot. A score can stay fixed wh
 
 | Observed | Score | Rank | Teams |
 |---|---:|---:|---:|
+| 2026-12-21 20:31 | 0.394 | 426 | 3,250 |
+| 2026-12-21 18:22 | 0.391 | 487 | 3,240 |
+| 2026-12-21 14:24 | 0.391 | 485 | 3,230 |
+| 2026-12-21 12:16 | 0.391 | 483 | 3,221 |
+| 2026-12-21 11:00 | 0.391 | 483 | 3,216 |
+| 2026-12-21 10:01 | 0.391 | 482 | 3,214 |
+| 2026-12-21 09:00 | 0.391 | 482 | 3,209 |
+| 2026-12-21 08:00 | 0.391 | 482 | 3,207 |
+| 2026-12-21 07:01 | 0.391 | 480 | 3,204 |
 | 2026-12-21 04:59 | 0.391 | 476 | 3,198 |
 | 2026-12-21 04:24 | 0.386 | 594 | 3,195 |
 | 2026-12-21 03:42 | 0.386 | 591 | 3,195 |

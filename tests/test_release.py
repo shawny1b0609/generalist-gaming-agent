@@ -5,7 +5,7 @@ import re
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts import build, record
+from scripts import build, record, replay
 
 ROOT = build.ROOT
 SITE = ROOT / "docs"
@@ -94,8 +94,15 @@ class ReleaseTest(unittest.TestCase):
                         self.assertEqual(tape["notebook"],json.loads((SITE/"data/kite.json").read_bytes())["sha256"])
                         self.assertEqual(tape["peak"],g["peak"])
                     elif g["kind"]=="local":
-                        self.assertEqual(g["controller"],build.RELEASE["policy"])
-                        self.assertEqual(g["release"],build.RELEASE["name"])
+                        manifest = build.RELEASE
+                        if g["release"] == "Shelter":
+                            manifest = json.loads((SITE/"data/shelter.json").read_bytes())
+                        else:
+                            self.assertTrue(tape["includes_idle_steps"])
+                            self.assertTrue(all(isinstance(dt, (int,float)) and dt >= 0
+                                                for _, seq in tape["actions"] for _,dt in seq))
+                        self.assertEqual(g["controller"],manifest["policy"])
+                        self.assertEqual(g["release"],manifest["name"])
                         self.assertEqual(tape["log_sha256"],g["record"])
                         self.assertEqual(tape["peak"],g["minutes"][1])
                         self.assertEqual(g["backend"],"27B local")
@@ -103,6 +110,28 @@ class ReleaseTest(unittest.TestCase):
                     else:
                         self.assertEqual(g["replay"]["minutes"],g["minutes"][:2])
                         self.assertEqual(tape["peak"],g["minutes"][1])
+
+    def test_timing_evidence(self):
+        trial = json.loads((SITE/"data/glimmer-timing.json").read_bytes())
+        runs = trial["short_trials"]
+        self.assertEqual(len(runs), 9)
+        self.assertEqual(len({r["log_sha256"] for r in runs}), 9)
+        for seed in {r["seed"] for r in runs}:
+            group = [r for r in runs if r["seed"] == seed]
+            self.assertEqual(sorted(r["delay_ms"] for r in group), [0, 50, 100])
+            self.assertEqual(len({r["seconds"] for r in group}), 1)
+            self.assertEqual(len({r["first_screen_sha256"] for r in group}), 1)
+        run = trial["local_release_run"]
+        recording, = [g for g in GAMES if g["record"] == run["log_sha256"]]
+        self.assertEqual(recording["peak"], run["score"])
+        self.assertEqual(recording["duration"], run["seconds"])
+        self.assertEqual(run["delay_ms"], 50)
+
+    def test_idle_steps_keep_their_duration(self):
+        test = {"tool":"sequence","params":{"steps":[
+            {"duration_frames":2}, {"keys":["ArrowUp"],"duration_frames":1},
+            {"duration_ms":50}]}}
+        self.assertEqual(replay.compact(test), [["release",100], ["ArrowUp",50], ["release",50]])
 
     def test_local_links(self):
         for doc in ROOT.glob("*.md"):

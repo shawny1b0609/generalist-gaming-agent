@@ -25,17 +25,18 @@ def compact(action):
             if s.get("x") is not None and s.get("y") is not None:
                 keys.append(f"({s['x']}, {s['y']})")
             ms = s.get("duration_ms", s.get("duration_frames", 0) * 50)
-            if keys:
-                parts.append(["+".join(keys), ms])
+            parts.append(["+".join(keys) if keys else "release", ms])
         return parts or [["release", 0]]
+    ms = p.get("duration_ms", p.get("duration_frames", 0) * (1000 // FPS))
     if tool == "press_key":
-        return [[str(p.get("key", "key")), p.get("duration_ms", 0)]]
+        return [[str(p.get("key", "key")), ms]]
     if tool == "click":
-        return [[f"click ({p.get('x')}, {p.get('y')})", 0]]
+        button = p.get("button", "left")
+        return [[f"{button} click ({p.get('x')}, {p.get('y')})", ms]]
     if tool == "move":
-        return [[f"move ({p.get('x')}, {p.get('y')})", 0]]
+        return [[f"move ({p.get('x')}, {p.get('y')})", ms]]
     if tool == "wait":
-        return [["wait", p.get("duration_ms", 0)]]
+        return [["wait", ms]]
     raise ValueError(tool)
 
 
@@ -81,7 +82,7 @@ def export(src, target, seconds=None):
                 raise RuntimeError("ffmpeg failed")
     record = dict(game=meta["episode"]["game"], seed=meta["episode"]["seed"],
                   duration=end / FPS, peak=meta["best"], fps=FPS,
-                  images=indices, actions=events, origins=meta.get("origins", {}),
+                  images=indices, actions=events, includes_idle_steps=True, origins=meta.get("origins", {}),
                   notebook=meta.get("notebook"),
                   score=[[round(v["time"] * FPS), v["best"]] for v in meta["clock"]],
                   log_sha256=hashlib.sha256(log.read_bytes()).hexdigest())

@@ -1,23 +1,29 @@
-# Shelter · Generalist Gaming Agent
+# Glimmer · Generalist Gaming Agent
 
-**Kaggle public score 0.391** · [Watch the agent play](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Method](METHOD.md) · [Source](agent/)
+**Kaggle public score 0.394** · [Watch the agent play](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Method](METHOD.md) · [Source](agent/)
 
-Shelter reads a game's objective and controls, then acts on the live screen. A click takes time to arrive. To defend a planet, for example, the agent estimates where a moving target will be when the shot reaches it. It can use the same idea to decide when to change lanes.
+Glimmer reads a game’s objective and controls, then plays from pixels. In Ghost Catch, the cursor carries a flashlight. Glimmer spots a faint moving shape, points the beam at it and clicks where it expects the shape to be 50 milliseconds later.
 
-| [Intercept a moving target](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_blast_13kb) | [Change lanes](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_rainbow_dash) | [Collect and deliver](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_refuel_factory) |
+| [Aim in low light](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_motion_ghost_catch) | [Collect and return](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_treasure_dive) | [Time the arrow keys](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_dance_arrows) |
 |---|---|---|
-| [![Defending a planet](docs/play/shelter_blast_13kb.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_blast_13kb) | [![Collecting items in three lanes](docs/play/shelter_rainbow_dash.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_rainbow_dash) | [![Flying back to the factory](docs/play/shelter_refuel_factory.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_refuel_factory) |
-| 381 hits | 32,900 points | 19 deliveries |
+| [![Ghost Catch](docs/play/glimmer_motion_ghost_catch.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_motion_ghost_catch) | [![Treasure Dive](docs/play/glimmer_arcade_treasure_dive.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_treasure_dive) | [![Dance Arrows](docs/play/glimmer_arcade_dance_arrows.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_dance_arrows) |
+| 1,581 points | 730 banked points | 189 consecutive hits |
 
-These are ten-minute bests from local practice with a 27B model. The [gallery](https://shawny1b0609.github.io/generalist-gaming-agent/) includes timed inputs, footage of the first two minutes and observations from the entire run. It also shows where play stalled. In [Protect the Base](https://shawny1b0609.github.io/generalist-gaming-agent/#play-shelter_protect_the_base), the agent moved but earned no gold.
+The [gallery](https://shawny1b0609.github.io/generalist-gaming-agent/) shows nine local Glimmer sessions with a 27B model. Open **Inspect commands** to slow down the first two minutes and step through each input. Switch to **Original observations** to see the full ten-minute run at 30-second intervals. In [Neon Siege](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_drill_siege), Glimmer kept moving the pointer but never entered the arena.
 
-[![Six local sessions, scored separately by minute](docs/figures/games.png)](docs/figures/games.pdf)
+[![Best value by minute in nine external games](docs/figures/games.png)](docs/figures/games.pdf)
+
+## Does moving before clicking help?
+
+In Ghost Catch, moving the light before the click and adjusting for target motion raised the score in three matched openings. The score more than doubled in two of them. The 100 ms delay scored highest in all three. Glimmer uses the 50 ms setting. [See the comparison and its limits](METHOD.md#when-should-the-button-go-down).
+
+[![Direct clicks and two click delays across three openings](docs/figures/timing.png)](docs/figures/timing.pdf)
 
 ## Competition result
 
-Submission `60171480` used a 125B vision-language model with fast visual controls and separate solvers for the four public examples. It scored **0.391** on the [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard). We observed rank **476 of 3,198** on 20 December 2026 at 20:59 UTC. The previous personal best was 0.386.
+Submission `60203946` scored **0.394** on the [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard), up from Shelter’s 0.391. The first recorded rank was **426 of 3,250** on 21 December 2026 at 12:31 UTC.
 
-Only an improved official public score changes the featured agent. Each submission returns one aggregate score. We cannot attribute the difference to a particular game or component. Sixteen different games determine the private ranking.
+The submitted agent uses a 125B vision-language model, fast visual controllers and separate solvers for the four public examples. Kaggle reports a single score. We cannot tell how much each change contributed. Sixteen different games determine the private ranking.
 
 ## Inspect the agent
 
@@ -25,4 +31,4 @@ Only an improved official public score changes the featured agent. Each submissi
 - [Build and verify the source](METHOD.md#build-the-source) · [Dependency inventory](agent/assets.json)
 - [All submissions and rank history](RESULTS.md) · [Credits and licenses](NOTICE.md)
 
-The repository includes the source and evaluation records. Model weights are separate. The build verifies the notebook and its Python inputs offline.
+Only a higher official public score changes the featured release. Model weights are excluded from this repository.

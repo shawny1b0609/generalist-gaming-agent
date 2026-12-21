@@ -9,6 +9,8 @@ const clock = t => String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floo
 const video = el("film");
 const repo = "https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/";
 const state = {games:[],active:null,tape:null,clip:false,ticket:0};
+const releases = ["local","shelter","agent","control"];
+const category = game => game.release === "Shelter" ? "shelter" : game.kind;
 const fetchData = async path => {
   const res = await fetch(path);
   if (!res.ok) throw Error("Cannot load "+path);
@@ -78,6 +80,41 @@ function frame() {
   const minute=Math.floor(s.frame/1200);
   readout(s.frame/20,s.action?.[0],s.action?.[1],g.minutes[minute-1]);
 }
+function inspect(last) {
+  if (!el("inputs").open || !state.tape) return;
+  const events = state.tape.actions;
+  const index = events.indexOf(last);
+  el("previous-command").disabled = index <= 0;
+  el("next-command").disabled = index >= events.length-1;
+  el("command-parts").replaceChildren();
+  if (!last) {
+    put("command-start","No command yet. Select Next to find the first one.");
+    return;
+  }
+  put("command-start","Command "+(index+1)+" of "+events.length+" · "+
+    (last[0]/state.tape.fps).toFixed(2)+" s · Frame "+last[0]);
+  let startMs = 0, wasDown = false;
+  for (const [name, duration] of last[1]) {
+    const li = document.createElement("li");
+    let desc = normalize(name).replaceAll("LMB","Left button").replaceAll("RMB","Right button");
+    if (desc.startsWith("(")) desc = (wasDown ? "Release at " : "Point to ")+desc;
+    wasDown = name.includes("mouse.");
+    li.textContent = "+"+startMs+" ms   "+desc+(duration>0?"   ·   "+duration+" ms":"");
+    el("command-parts").append(li);
+    startMs += duration || 0;
+  }
+}
+function stepCommand(amount) {
+  const info = state.tape;
+  if (!info || !state.clip) return;
+  const f = Math.floor(video.currentTime*info.fps+1e-4);
+  const current = info.actions.findLastIndex(e=>e[0]<=f);
+  const target = info.actions[current+amount];
+  if (!target) return;
+  video.pause();
+  video.currentTime=target[0]/info.fps;
+  tick();
+}
 function tick() {
   const info=state.tape;
   if (!state.clip || !info) return;
@@ -86,13 +123,17 @@ function tick() {
   const last = info.actions.findLast(x=>x[0]<=f);
   const score=info.score.findLast(x=>x[0]<=f);
   const moves = last?.[1].map(x => x[0]) || [];
-  const s=moves.length ? moves[0] + (moves[0]!==moves.at(-1) ? " → "+moves.at(-1) : "") : "";
+  const pressed = moves.find(x=>x.includes("mouse."));
+  const summary = pressed && moves.length>1 && pressed!==moves[0] ? pressed : moves.at(-1);
+  const s=moves.length ? moves[0] + (moves[0]!==summary ? " → "+summary : "") : "";
   readout(t,last?.[0],s,score?.[1]);
+  inspect(last);
 }
 async function view(clip) {
   const g=state.active;
   const ticket=++state.ticket;
   state.clip=clip; state.tape=null;
+  show("inputs",false); el("inputs").open=false;
   video.pause(); video.removeAttribute("src"); video.load();
   show("film",clip); show("still",!clip); show("advance",!clip);
   show("tabs",Boolean(g.video && g.screens));
@@ -115,7 +156,10 @@ async function view(clip) {
   video.src="play/"+g.video+".mp4";
   const info = await fetchData("play/"+g.video+".json");
   if (ticket!==state.ticket) return;
-  state.tape=info; tick();
+  state.tape=info;
+  show("inputs",recorded && info.includes_idle_steps && Boolean(info.actions.length));
+  video.playbackRate=Number(el("speed").value);
+  tick();
 }
 function activate(g) {
   state.active=g;
@@ -123,7 +167,7 @@ function activate(g) {
   for (const btn of el("library").children) btn.setAttribute("aria-pressed",String(btn.dataset.key===g.id));
   el("seek").max=(g.screens?.length || 1)-1;
   el("seek").value=0;
-  put("genre",(g.kind==="local"?"Shelter · Local 27B":g.kind==="agent"?"Kite · 125B":"Kite · Controls only")+"  /  "+g.genre); put("title",g.name);
+  put("genre",(g.kind==="local"?g.release+" · Local 27B":g.kind==="agent"?"Kite · 125B":"Kite · Controls only")+"  /  "+g.genre); put("title",g.name);
   put("bestlabel",g.kind==="control"?"2 min best":"10 min best");
   put("peak",fmt(g.peak)+" "+g.unit);
   put("seed","Seed "+g.seed);
@@ -132,8 +176,8 @@ function activate(g) {
   view(Boolean(g.video)).catch(problem);
 }
 function library(mode, first) {
-  const group=state.games.filter(g=>g.kind===mode);
-  for (const id of ["local","agent","control"]) selected(id,mode===id);
+  const group=state.games.filter(g=>category(g)===mode);
+  for (const id of releases) selected(id,mode===id);
   const box=el("library"); box.replaceChildren();
   el("choose").replaceChildren();
   el("choose").onchange=()=>activate(group.find(g=>g.id===el("choose").value));
@@ -164,14 +208,18 @@ async function boot() {
   put("asof","Kaggle snapshot  ·  "+date(last)+" UTC+8");
   put("counts",new Set(games.map(g=>g.game)).size+" games  ·  "+games.length+" sessions");
   const start=games.find(g=>location.hash==="#play-"+g.id);
-  library(start?.kind || "local",start);
+  library(start ? category(start) : "local",start);
   renderTable("leaders");
-  for (const id of ["local","agent","control"]) el(id).onclick=()=>library(id);
+  for (const id of releases) el(id).onclick=()=>library(id);
   for (const id of ["leaders","runs","ranks"]) el(id).onclick=()=>renderTable(id);
   for (const id of ["clip","stills"]) el(id).onclick=()=>view(id==="clip").catch(problem);
   el("prev").onclick=()=>{el("seek").stepDown();frame();};
   el("next").onclick=()=>{el("seek").stepUp();frame();};
   el("seek").oninput=frame;
+  el("inputs").ontoggle=tick;
+  el("speed").onchange=()=>{video.playbackRate=Number(el("speed").value);};
+  el("previous-command").onclick=()=>stepCommand(-1);
+  el("next-command").onclick=()=>stepCommand(1);
   for (const ev of ["timeupdate","seeking","ended","pause"])video.addEventListener(ev,tick);
 }
 boot().catch(problem);

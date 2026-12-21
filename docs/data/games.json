@@ -1,5 +1,1589 @@
 [
   {
+    "id": "glimmer_motion_ghost_catch",
+    "name": "Ghost Catch",
+    "genre": "Pointing",
+    "unit": "points",
+    "note": "The light follows the pointer. Glimmer predicts where a faint shape will move and clicks one frame after moving the light.",
+    "game": "motion_ghost_catch",
+    "kind": "local",
+    "duration": 600,
+    "record": "3f080ea5b2015d37c9918b15436873b1debcedf4bacb3cc7cd2c3272b8aea0ce",
+    "peak": 1581,
+    "seed": 768114,
+    "video": "glimmer_motion_ghost_catch",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/94-ghost-catch",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "(606, 445) → mouse.left+(604, 446)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "(588, 376) → mouse.left+(587, 375)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "(876, 396) → mouse.left+(877, 398)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "left click (442, 338)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "(586, 214) → mouse.left+(590, 213)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "(609, 492) → mouse.left+(608, 494)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "(638, 510) → mouse.left+(640, 509)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "(818, 650) → mouse.left+(816, 651)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "(656, 246) → mouse.left+(657, 245)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "(742, 568) → mouse.left+(739, 570)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "(458, 251) → mouse.left+(456, 249)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "(426, 463) → mouse.left+(424, 461)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "(892, 248) → mouse.left+(895, 249)"
+        ]
+      },
+      {
+        "frame": 8396,
+        "action": [
+          8396,
+          "left click (738, 345)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "(464, 392) → mouse.left+(466, 392)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "(844, 374) → mouse.left+(846, 374)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "(420, 642) → mouse.left+(417, 645)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "(750, 538) → mouse.left+(752, 536)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "(852, 262) → mouse.left+(854, 264)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "(488, 584) → mouse.left+(486, 580)"
+        ]
+      }
+    ],
+    "minutes": [
+      1453,
+      1453,
+      1453,
+      1453,
+      1453,
+      1453,
+      1581,
+      1581,
+      1581,
+      1581
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_arcade_treasure_dive",
+    "name": "Treasure Dive",
+    "genre": "Collection",
+    "unit": "banked points",
+    "note": "Surfacing banks the treasure. Carrying an item underwater leaves the score unchanged.",
+    "game": "arcade_treasure_dive",
+    "kind": "local",
+    "duration": 600,
+    "record": "de04239f25a47e4f411e54901fe98278a47bff65bbca252af6b13c9ea3ab8a5d",
+    "peak": 730,
+    "seed": 979235,
+    "video": "glimmer_arcade_treasure_dive",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/92-treasure-dive",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "ArrowLeft+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "ArrowLeft+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "ArrowRight+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "ArrowLeft+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "ArrowRight+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "ArrowRight+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "ArrowLeft+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "ArrowRight+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "ArrowRight+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "ArrowRight+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "ArrowLeft+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "ArrowLeft+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "ArrowRight+ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "ArrowLeft+ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "ArrowRight+ArrowDown → release"
+        ]
+      }
+    ],
+    "minutes": [
+      260,
+      260,
+      440,
+      730,
+      730,
+      730,
+      730,
+      730,
+      730,
+      730
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_drill_siege",
+    "name": "Neon Siege",
+    "genre": "Defense",
+    "unit": "points",
+    "note": "The pointer moved, but the start screen stayed open. Glimmer scored no points in this session.",
+    "game": "drill_siege",
+    "kind": "local",
+    "duration": 600,
+    "record": "a282c4264e7d8a9556f5c0779d86fef57761ca8f2f2b74cc0aee856f2b775dab",
+    "peak": 0,
+    "seed": 979235,
+    "video": "glimmer_drill_siege",
+    "source": {
+      "repo": "https://github.com/AbdelazizAhmedMohamedAhmed/shooter-game/tree/b468a2ba761889957bd6a34540a644fba90ee177",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "s+d+mouse.left+(359, 148)"
+        ]
+      }
+    ],
+    "minutes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_arcade_basketball",
+    "name": "Basketball",
+    "genre": "Drag and release",
+    "unit": "baskets",
+    "note": "The agent drags to aim a shot and releases the button to throw. The counter records successful baskets.",
+    "game": "arcade_basketball",
+    "kind": "local",
+    "duration": 600,
+    "record": "e3778875fe3cd43acc34ea297c3a5d0ccf3cd50ea0dc8c21a9dcbef201aef1f2",
+    "peak": 23,
+    "seed": 979235,
+    "video": "glimmer_arcade_basketball",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/47-basketball",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          576,
+          "(403, 722) → mouse.left+(403, 722)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1152,
+          "(187, 722) → mouse.left+(187, 722)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1796,
+          "(574, 722) → mouse.left+(574, 722)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2380,
+          "(584, 722) → mouse.left+(584, 722)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2972,
+          "mouse.left+(772, 575)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3552,
+          "(443, 722) → mouse.left+(443, 722)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4192,
+          "(577, 722) → mouse.left+(577, 722)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4784,
+          "(488, 722) → mouse.left+(488, 722)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5364,
+          "(628, 722) → mouse.left+(628, 722)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5988,
+          "(74, 722) → mouse.left+(74, 722)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6588,
+          "(710, 722) → mouse.left+(710, 722)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7148,
+          "mouse.left+(185, 548)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7784,
+          "(649, 722) → mouse.left+(649, 722)"
+        ]
+      },
+      {
+        "frame": 8396,
+        "action": [
+          8368,
+          "(500, 722) → mouse.left+(500, 722)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8964,
+          "(662, 722) → mouse.left+(662, 722)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9596,
+          "(116, 722) → mouse.left+(116, 722)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10188,
+          "(332, 722) → mouse.left+(332, 722)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10776,
+          "(67, 722) → mouse.left+(67, 722)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11372,
+          "mouse.left+(257, 546)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "(250, 722) → mouse.left+(250, 722)"
+        ]
+      }
+    ],
+    "minutes": [
+      16,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_cue_sequence",
+    "name": "Simon Says",
+    "genre": "Recall",
+    "unit": "rounds",
+    "note": "Glimmer copied the first pattern and failed on the second. The screen shows the round reached. The chart counts completed patterns.",
+    "game": "cue_sequence",
+    "kind": "local",
+    "duration": 600,
+    "record": "905c4c6ec5b1e95a98a842d35bb64fde9ddc03440b575b486f8b4746959b272e",
+    "peak": 1,
+    "seed": 979235,
+    "video": "glimmer_cue_sequence",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/11-simon-says",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          576,
+          "left click (586, 451)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1052,
+          "(637, 709) → mouse.left+(637, 709)"
+        ]
+      },
+      {
+        "frame": 1796,
+        "action": [
+          1796,
+          "left click (637, 344)"
+        ]
+      },
+      {
+        "frame": 2392,
+        "action": [
+          2392,
+          "left click (637, 397)"
+        ]
+      },
+      {
+        "frame": 2996,
+        "action": [
+          2996,
+          "left click (637, 344)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3468,
+          "(637, 709) → mouse.left+(637, 709)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4072,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4556,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5332,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5964,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6464,
+          "left click (586, 344)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7156,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7668,
+          "left click (713, 472)"
+        ]
+      },
+      {
+        "frame": 8396,
+        "action": [
+          8396,
+          "left click (637, 677)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8664,
+          "(713, 472) → mouse.left+(713, 472)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9276,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          9788,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10424,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11136,
+          "(637, 677) → mouse.left+(637, 677)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11604,
+          "(586, 344) → mouse.left+(713, 344)"
+        ]
+      }
+    ],
+    "minutes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_arcade_dance_arrows",
+    "name": "Dance Arrows",
+    "genre": "Timing",
+    "unit": "combo",
+    "note": "An arrow must be pressed near its marker. This game measures the longest unbroken run.",
+    "game": "arcade_dance_arrows",
+    "kind": "local",
+    "duration": 600,
+    "record": "ba981d287dd5705cd8801af6d0186564edc4906d264332823cb9df469d97fcad",
+    "peak": 189,
+    "seed": 979235,
+    "video": "glimmer_arcade_dance_arrows",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/59-dance-arrows",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2976,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3596,
+          "release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "release"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5980,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7196,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8988,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "release"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10196,
+          "release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10796,
+          "release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "release"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "ArrowDown → release"
+        ]
+      }
+    ],
+    "minutes": [
+      189,
+      189,
+      189,
+      189,
+      189,
+      189,
+      189,
+      189,
+      189,
+      189
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_arcade_fishing",
+    "name": "Fishing",
+    "genre": "Waiting",
+    "unit": "catches",
+    "note": "The agent has to charge a cast, release and wait for a bite. Its first recorded catch came after the two-minute clip.",
+    "game": "arcade_fishing",
+    "kind": "local",
+    "duration": 600,
+    "record": "97b9489bc66e5e7a2479d453f575a4c68d19ba035b3459fd0163aa39fed32ebf",
+    "peak": 2,
+    "seed": 979235,
+    "video": "glimmer_arcade_fishing",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/44-fishing",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 548,
+        "action": [
+          548,
+          "Space+(615, 276) → (615, 276)"
+        ]
+      },
+      {
+        "frame": 1184,
+        "action": [
+          1184,
+          "(867, 500)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "left click (639, 501)"
+        ]
+      },
+      {
+        "frame": 2384,
+        "action": [
+          2376,
+          "(570, 500)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "(640, 398)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "left click (868, 492)"
+        ]
+      },
+      {
+        "frame": 4184,
+        "action": [
+          4184,
+          "left click (639, 399)"
+        ]
+      },
+      {
+        "frame": 4788,
+        "action": [
+          4784,
+          "Space+(639, 398) → (639, 398)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "Space+(282, 416) → (282, 416)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5932,
+          "Space+(563, 480) → (563, 480)"
+        ]
+      },
+      {
+        "frame": 6584,
+        "action": [
+          6484,
+          "Space+(864, 496) → (864, 496)"
+        ]
+      },
+      {
+        "frame": 7196,
+        "action": [
+          7184,
+          "Space+(864, 496) → (864, 496)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7796,
+          "mouse.left+(410, 488)"
+        ]
+      },
+      {
+        "frame": 8392,
+        "action": [
+          8384,
+          "Space+(547, 488) → (547, 488)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8992,
+          "Space+(639, 399) → (639, 399)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9596,
+          "Space+(639, 399) → (639, 399)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10164,
+          "Space+(629, 501) → (629, 501)"
+        ]
+      },
+      {
+        "frame": 10772,
+        "action": [
+          10768,
+          "(639, 504) → mouse.left+(639, 504)"
+        ]
+      },
+      {
+        "frame": 11372,
+        "action": [
+          11276,
+          "Space+(571, 506) → (571, 506)"
+        ]
+      },
+      {
+        "frame": 11980,
+        "action": [
+          11980,
+          "left click (571, 509)"
+        ]
+      }
+    ],
+    "minutes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_drill_extra_survival",
+    "name": "Zombie Survival",
+    "genre": "Steering",
+    "unit": "points",
+    "note": "The pointer steers the player. Direction keys fire the weapon. Aiming requires a different control from movement.",
+    "game": "drill_extra_survival",
+    "kind": "local",
+    "duration": 600,
+    "record": "aeec7c8bc856be471033fcff67b56e9eaca3d200fdfc2763ae6d8b45f60b9c11",
+    "peak": 38,
+    "seed": 979235,
+    "video": "glimmer_drill_extra_survival",
+    "source": {
+      "repo": "https://github.com/singhnandini60810-sys/Zombie/tree/8a17f7107bdfe0c4412e73a69fe4fe10a98ce785",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          596,
+          "move (640, 337)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "move (577, 484)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "move (275, 382)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "(275, 418)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "move (275, 307)"
+        ]
+      },
+      {
+        "frame": 3592,
+        "action": [
+          3592,
+          "left click (640, 300)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          3992,
+          "left click (639, 376)"
+        ]
+      },
+      {
+        "frame": 4780,
+        "action": [
+          4772,
+          "move (444, 404)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "move (640, 337)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "move (484, 445)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "move (904, 573)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "move (620, 574)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "move (818, 563)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "move (768, 594)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8996,
+          "move (973, 594)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "move (575, 594)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "(498, 594)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "move (585, 592)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11396,
+          "move (384, 594)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "move (384, 595)"
+        ]
+      }
+    ],
+    "minutes": [
+      3,
+      30,
+      30,
+      30,
+      30,
+      30,
+      38,
+      38,
+      38,
+      38
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
+    "id": "glimmer_holdout_hextris",
+    "name": "Hextris",
+    "genre": "Rotation",
+    "unit": "points",
+    "note": "Rotate the central hexagon to form connected groups. A run ends as soon as a stack reaches the outer limit.",
+    "game": "holdout_hextris",
+    "kind": "local",
+    "duration": 600,
+    "record": "9de6add34955ca2ec7c17bbc92dcd6a2b9c36e48e9a63817416e84f0ae947459",
+    "peak": 285,
+    "seed": 979235,
+    "video": "glimmer_holdout_hextris",
+    "source": {
+      "repo": "https://github.com/Hextris/hextris/tree/3f4847dc8fd7dab3d1c87e6324b9159d92fbd396",
+      "license": "GPL-3.0"
+    },
+    "screens": [
+      {
+        "frame": 596,
+        "action": [
+          596,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 1784,
+        "action": [
+          1784,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 2396,
+        "action": [
+          2396,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 2972,
+        "action": [
+          2972,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 3584,
+        "action": [
+          3584,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 4188,
+        "action": [
+          4188,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 4796,
+        "action": [
+          4536,
+          "left click (363, 760)"
+        ]
+      },
+      {
+        "frame": 5392,
+        "action": [
+          5392,
+          "left click (360, 756)"
+        ]
+      },
+      {
+        "frame": 5984,
+        "action": [
+          5984,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 6596,
+        "action": [
+          6596,
+          "left click (365, 752)"
+        ]
+      },
+      {
+        "frame": 7156,
+        "action": [
+          7156,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 7780,
+        "action": [
+          7780,
+          "left click (360, 753)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 8984,
+        "action": [
+          8984,
+          "(360, 753)"
+        ]
+      },
+      {
+        "frame": 9588,
+        "action": [
+          9588,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 10196,
+        "action": [
+          10196,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 10792,
+        "action": [
+          10792,
+          "ArrowLeft"
+        ]
+      },
+      {
+        "frame": 11340,
+        "action": [
+          11340,
+          "(360, 756)"
+        ]
+      },
+      {
+        "frame": 11980,
+        "action": [
+          11980,
+          "left click (360, 756)"
+        ]
+      }
+    ],
+    "minutes": [
+      18,
+      108,
+      165,
+      231,
+      285,
+      285,
+      285,
+      285,
+      285,
+      285
+    ],
+    "controller": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+    "backend": "27B local",
+    "release": "Glimmer",
+    "clip": "observations"
+  },
+  {
     "id": "shelter_blast_13kb",
     "name": "Blast 13 Kilobytes",
     "genre": "Interception",

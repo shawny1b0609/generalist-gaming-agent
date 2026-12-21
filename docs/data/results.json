@@ -239,6 +239,30 @@
       "score": 0.391,
       "status": "COMPLETE",
       "change": "Calibrate lane positions and check whether a moving threat is in range."
+    },
+    {
+      "id": 60188745,
+      "at": "2026-12-21T00:00:19.010Z",
+      "name": "Rejoin",
+      "score": 0.364,
+      "status": "COMPLETE",
+      "change": "Recheck the end of a round and look for new targets after unloading."
+    },
+    {
+      "id": 60195163,
+      "at": "2026-12-21T02:21:52.160Z",
+      "name": "Leadmark",
+      "score": 0.375,
+      "status": "COMPLETE",
+      "change": "Predict where a clickable target will be when the input arrives."
+    },
+    {
+      "id": 60203946,
+      "at": "2026-12-21T06:21:59.883Z",
+      "name": "Glimmer",
+      "score": 0.394,
+      "status": "COMPLETE",
+      "change": "Move the pointer to reveal faint targets before clicking. Exclude moving counters."
     }
   ],
   "snapshots": [
@@ -960,6 +984,78 @@
       "teams": 3198,
       "score": 0.391,
       "cut_place": 159,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-20T23:01:09Z",
+      "place": 480,
+      "teams": 3204,
+      "score": 0.391,
+      "cut_place": 160,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T00:00:28Z",
+      "place": 482,
+      "teams": 3207,
+      "score": 0.391,
+      "cut_place": 160,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T01:00:09Z",
+      "place": 482,
+      "teams": 3209,
+      "score": 0.391,
+      "cut_place": 160,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T02:01:12Z",
+      "place": 482,
+      "teams": 3214,
+      "score": 0.391,
+      "cut_place": 160,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T03:00:14Z",
+      "place": 483,
+      "teams": 3216,
+      "score": 0.391,
+      "cut_place": 160,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T04:16:25Z",
+      "place": 483,
+      "teams": 3221,
+      "score": 0.391,
+      "cut_place": 161,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T06:24:17Z",
+      "place": 485,
+      "teams": 3230,
+      "score": 0.391,
+      "cut_place": 161,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T10:22:40Z",
+      "place": 487,
+      "teams": 3240,
+      "score": 0.391,
+      "cut_place": 162,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T12:31:34Z",
+      "place": 426,
+      "teams": 3250,
+      "score": 0.394,
+      "cut_place": 162,
       "cut_score": 0.412
     }
   ]
