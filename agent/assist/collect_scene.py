@@ -110,6 +110,14 @@ class Field:
             if decision is False:return
             if decision is not None:return decision
             labels,items=self.answers
+            # Keep both kinds of safe pickup in reach. A visual guess about
+            # cargo versus supplies is revisable. The original labels remain
+            # intact, and actual contact and gauge evidence decide the cost.
+            if ('shareditems' in self.mode and self.meter is not None
+                    and 'load' in self.meter.box and labels.get('supply')):
+                excluded=set(labels.get('avoid',()))|set(labels.get('return',()))|{labels['player']}
+                together=sorted((set(labels['take'])|set(labels['supply']))-excluded)
+                labels=dict(labels,take=together)
             self.run=Run(o.info,self.spec,pixels(self.anchor),items,labels,self.gauge,self.mode)
             if self.discover is not None:self.discover.restore(self.run.view)
             if self.meter is not None and 'load' in self.meter.box:

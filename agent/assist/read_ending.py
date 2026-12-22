@@ -83,6 +83,9 @@ class Ending:
             rd=self.reader()
             lines=rd.scan(obs.image,960,32)
             location=locate(lines,rd,obs.image)
+            if not location and getattr(self,'pair_read',False):
+                from .label_pair import repaired
+                location=repaired(lines,rd,obs.image)
             if location:
                 point,rects=location
                 self.pair=Captions(obs.image,rects,point)
@@ -103,7 +106,7 @@ class Ending:
         return Action(a.tool,a.params,meta=dict(skill='resume',reason='replay',paired=remembered,attempt=self.tries,scans=self.scans))
     def record(self,action):pass
 
-def attach(base):
+def attach(base,pair_read=False):
     class Return(base):
         def reset_game(self):
             self._flow=None
@@ -115,6 +118,7 @@ def attach(base):
                     # Preserve the original recovery for mouse games without an
                     # explicit starting or restart instruction.
                     flow=Ending(obs.info,self._reader)
+                    flow.pair_read=pair_read
                     if not flow.mouse:
                         from .resume_play import Rescue
                         flow=Rescue(obs.info,self._reader)

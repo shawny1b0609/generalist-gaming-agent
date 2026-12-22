@@ -5,25 +5,31 @@ from gga.protocol import Action
 from .lead_tool import Lead
 import numpy as np
 
-def guided(scroll=False):
+def guided(scroll=False,free=None,manager=None):
     choose=Lead
     if scroll:
         from scroll_aim import ScrollLead
         choose=ScrollLead
     # The application defines its relay in a later notebook cell.
     import relay_control as relay
+    if free:
+        from .free_aim import install,Plane
+        install(relay)
     if getattr(relay.Pointer,'map_reader',False):return
     class Guide(relay.Pointer):
         map_reader=True
         def __init__(self,info):
             super().__init__(info)
             self.panel=choose('track')
+            self.space=Plane(free,manager,info) if free else None
         def act(self,obs):
             if all(k in self.text for k in ('play','click','menu')) and relay.top_action(obs.image):
                 self.panel=choose('track')
+                if free:self.space.reset_round()
                 return super().act(obs)
             choices=relay.candidates(obs.image)
-            centre=relay.compact(relay.read_scene(obs.image))
+            picture=relay.read_scene(obs.image)
+            centre=relay.compact(picture)
             if centre is not None and choices:self.confirmed=True
             if not choices or not centre:
                 self.gaps+=1
@@ -39,8 +45,11 @@ def guided(scroll=False):
                 if scroll:self.panel.held=tuple(obs.held['keys'])
                 aim,_=self.panel.choose(obs.frame,obs.image,(w,h),centre,choices,point,walk)
                 if np.isfinite(aim).all():point=aim
+                if self.space and self.panel.features is None:
+                    point,walk=self.space.adjust(obs.frame,picture,held,choices,(w,h),centre,point,walk,relay)
             except (ArithmeticError,ValueError,IndexError):
                 self.panel=choose('track')
+                if free:self.space.reset_round()
             x,y=int(point[0]*w),int(point[1]*h)
             actual=[self.keys['swda'.index(k)]for k in walk]
             return Action('sequence',dict(steps=[dict(x=x,y=y,buttons=['left'],keys=actual,

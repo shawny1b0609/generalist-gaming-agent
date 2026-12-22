@@ -263,6 +263,22 @@
       "score": 0.394,
       "status": "COMPLETE",
       "change": "Move the pointer to reveal faint targets before clicking. Exclude moving counters."
+    },
+    {
+      "id": 60231540,
+      "at": "2026-12-21T17:49:32.127Z",
+      "name": "Helix",
+      "score": 0.377,
+      "status": "COMPLETE",
+      "change": "Separate the firing direction from steering and recheck the screen after a loss."
+    },
+    {
+      "id": 60242106,
+      "at": "2026-12-22T00:01:10.677Z",
+      "name": "Lattice",
+      "score": 0.4,
+      "status": "COMPLETE",
+      "change": "Read the grid from the screen, predict how a move changes it and check the next image."
     }
   ],
   "snapshots": [
@@ -1056,6 +1072,54 @@
       "teams": 3250,
       "score": 0.394,
       "cut_place": 162,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T15:24:54Z",
+      "place": 432,
+      "teams": 3259,
+      "score": 0.394,
+      "cut_place": 162,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T17:51:24Z",
+      "place": 433,
+      "teams": 3267,
+      "score": 0.394,
+      "cut_place": 163,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T20:16:29Z",
+      "place": 434,
+      "teams": 3274,
+      "score": 0.394,
+      "cut_place": 163,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-21T22:56:58Z",
+      "place": 435,
+      "teams": 3282,
+      "score": 0.394,
+      "cut_place": 164,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-22T00:46:44Z",
+      "place": 436,
+      "teams": 3285,
+      "score": 0.394,
+      "cut_place": 164,
+      "cut_score": 0.412
+    },
+    {
+      "at": "2026-12-22T06:42:35Z",
+      "place": 325,
+      "teams": 3314,
+      "score": 0.4,
+      "cut_place": 165,
       "cut_score": 0.412
     }
   ]

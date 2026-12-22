@@ -38,6 +38,7 @@ aside{padding:15px 10px;border-right:1px solid var(--line);background:#fcfdfd;mi
 .switch button{padding:8px 5px;border-radius:5px;flex:1;white-space:nowrap;color:var(--muted)}
 .switch button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #193b4d24}
 .releases{display:grid;grid-template-columns:1fr 1fr}
+.releases #local{grid-column:1/-1}
 .library{margin-top:12px;max-height:685px;overflow-y:auto;scrollbar-width:thin}
 .library button{display:grid;grid-template-columns:58px auto;align-items:center;text-align:left;gap:10px;width:100%;border-radius:7px;padding:9px;margin:1px 0;line-height:1.35}
 .library button:hover{background:#f1f6f8}
@@ -140,6 +141,8 @@ footer{margin-top:54px;border-top:1px solid var(--line)}
   .library{display:none}
   .releases{grid-template-columns:repeat(4,1fr);font-size:12px}
   .releases button{padding:8px 2px}
+  .releases #local{grid-column:1/-1}
+  .releases{grid-template-columns:1fr 1fr 1fr auto}
   .inspect-controls{font-size:12px}
   .compact{display:flex;margin-top:9px;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
   .compact select{flex:1;min-width:0;max-width:100%;padding:9px 6px;font:600 14px system-ui,sans-serif;border:1px solid #d0e0e7;border-radius:6px;background:white;color:var(--ink)}

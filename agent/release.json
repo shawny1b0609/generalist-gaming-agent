@@ -1,9 +1,9 @@
 {
-  "name": "Glimmer",
-  "submission": 60203946,
-  "sha256": "adfbf80d29d433e66c5a322739f21d61b27e751202526ad53a73bba1f9a59be4",
+  "name": "Lattice",
+  "submission": 60242106,
+  "sha256": "0bbb933e957cd71789f689bcf2881e844c09135abe2c6c39c7e7d8ee6bca0288",
   "upstream_v22": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
-  "export_sha256": "327fc4d806fdc5c13670fd4146dfbef4cf253385cfc670ceec0471e3c67269d1",
+  "export_sha256": "a1fb96b7441b54abca45b08d37e7b01e4d5a1a955714b964cc3fb8a7d6c51341",
   "operators_sha256": "c0043713e11c5d30bbc9e9a6c67d11d527c00bd0014456cdf8f945b56a8ec527",
   "cells": {
     "sail_altitude.py": 37,
@@ -26,7 +26,7 @@
     ],
     "model_sources": [
       "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
-      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      "dfranzen/albucino-qwen3.8-flash-next-w4a16-fp8ple/Transformers/default/1"
     ],
     "competition_sources": [
       "generalist-gaming-agent"
@@ -34,11 +34,11 @@
     "machine_shape": "NvidiaRtxPro6000"
   },
   "dispatch_cell": 28,
-  "policy": "c4a8ba63cb49c5beca917d145126da56841bd1f9f5fcb15391562dfbe8c6ed27",
+  "policy": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
   "source_bundle": {
-    "file": "gga-python-3c47820d36810924.json",
-    "count": 238,
-    "sha": "3c47820d3681092496542f45aa69dd577cdd03eee6ac11364cb00abb6b8b1c68"
+    "file": "gga-python-3a4c6d4fcbc14caf.json",
+    "count": 263,
+    "sha": "3a4c6d4fcbc14caf336539ae995b17e68847b263afef8bd537443b6c475db2c9"
   },
   "assets_sha256": "14dda347f2e2445e6752f1ed8db1465c70fdf9e76475535d024c5513c71dbc40"
 }

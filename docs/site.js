@@ -9,8 +9,8 @@ const clock = t => String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floo
 const video = el("film");
 const repo = "https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/";
 const state = {games:[],active:null,tape:null,clip:false,ticket:0};
-const releases = ["local","shelter","agent","control"];
-const category = game => game.release === "Shelter" ? "shelter" : game.kind;
+const releases = ["local","glimmer","shelter","agent","control"];
+const category = game => ["Glimmer","Shelter"].includes(game.release) ? game.release.toLowerCase() : game.kind;
 const fetchData = async path => {
   const res = await fetch(path);
   if (!res.ok) throw Error("Cannot load "+path);
@@ -21,7 +21,7 @@ function problem(err) {
   show("problem",true);
 }
 function thumb(game) {
-  return game.kind !== "control" ? "play/"+game.id+"/"+game.screens[5].frame+".jpg" : "play/"+game.id+".jpg";
+  return !game.video ? "play/"+game.id+"/"+game.screens[5].frame+".jpg" : "play/"+game.id+".jpg";
 }
 function renderTable(mode) {
   const {trials,snapshots} = state.history;
@@ -168,7 +168,7 @@ function activate(g) {
   el("seek").max=(g.screens?.length || 1)-1;
   el("seek").value=0;
   put("genre",(g.kind==="local"?g.release+" · Local 27B":g.kind==="agent"?"Kite · 125B":"Kite · Controls only")+"  /  "+g.genre); put("title",g.name);
-  put("bestlabel",g.kind==="control"?"2 min best":"10 min best");
+  put("bestlabel",g.kind==="control"?"2 min best":g.lower?"Solved in":"10 min best");
   put("peak",fmt(g.peak)+" "+g.unit);
   put("seed","Seed "+g.seed);
   el("original").href=g.source.repo;
@@ -206,7 +206,7 @@ async function boot() {
   put("score",Math.max(...hist.trials.filter(t=>t.status==="COMPLETE" && t.score!=null).map(t=>t.score)).toFixed(3));
   put("rank","#"+fmt(last.place));const denom=document.createElement("em");denom.textContent=" / "+fmt(last.teams);el("rank").append(denom);
   put("asof","Kaggle snapshot  ·  "+date(last)+" UTC+8");
-  put("counts",new Set(games.map(g=>g.game)).size+" games  ·  "+games.length+" sessions");
+  put("counts",new Set(games.map(g=>g.game==="holdout_2048"?"g2048":g.game)).size+" games  ·  "+games.length+" sessions");
   const start=games.find(g=>location.hash==="#play-"+g.id);
   library(start ? category(start) : "local",start);
   renderTable("leaders");

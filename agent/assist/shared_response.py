@@ -243,7 +243,9 @@ def install(e,path,variant='learn'):
         def add_entry_control(base):
             if 'mapaim'in features:
                 from .map_pointer import guided
-                guided('camera'in features)
+                pursuit='space' if 'keep_range'in features else 'threat' if 'see_target'in features else None
+                if 'watch_contact' in features:pursuit='bypass'
+                guided('camera'in features,pursuit,e.MANAGER if 'ask_aim'in features else None)
             wrapped=entry(base,path,mode,'later_click'in features)
             if 'identify_inputs'in features:
                 from .use_discoveries import attach as explore
@@ -263,7 +265,7 @@ def install(e,path,variant='learn'):
             if 'resume'in features:
                 if 'two_labels'in features:
                     from .read_ending import attach as restart
-                    wrapped=restart(wrapped)
+                    wrapped=restart(wrapped,'pair_read'in features)
                 else:
                     from .resume_play import attach as restart
                     wrapped=restart(wrapped,'explicit_replay'not in features)
@@ -316,6 +318,7 @@ def install(e,path,variant='learn'):
                 if 'seek_new'in features:test+='newlook'
                 if 'cause_meter'in features:test+='effect'
                 if 'resource_level'in features:test+='supply'
+                if 'shared_pickups'in features:test+='shareditems'
                 if 'side_trip'in features:test+='budget'
                 if 'seek_often'in features:test+='earlylook'
                 wrapped=load_inventory(wrapped,e.MANAGER,'batch' if 'one_question'in features else 'pieces',
@@ -337,7 +340,29 @@ def install(e,path,variant='learn'):
                 wrapped=choose_routes(wrapped,path,'timed_route' in features)
             if 'hit_field' in features:
                 from .hit_field import attach as hit_moving
-                wrapped=hit_moving(wrapped,path,'click_effect'in features,'hover_reveal'in features)
+                wrapped=hit_moving(wrapped,path,'click_effect'in features,'hover_reveal'in features,'longer_light'in features)
+            if 'see_target'in features:
+                from .free_aim import attach as launch_aim
+                wrapped=launch_aim(wrapped,path)
+            if 'directional'in features:
+                from .directional_aim import attach as place_to_aim
+                wrapped=place_to_aim(wrapped,path)
+            if 'rolling_faces'in features:
+                from .pivot_field import attach as turn_surface
+                wrapped=turn_surface(wrapped,path,'two_arrivals'in features,'only_connected'in features)
+            if 'fresh_round'in features:
+                from .round_inputs import attach as confirm_round
+                wrapped=confirm_round(wrapped)
+            if 'show_when'in features:
+                from .cue_use import attach as react_to_signals
+                wrapped=react_to_signals(wrapped,path)
+            if 'cells'in features:
+                from .board_spacing import attach as dimension
+                from .play_cells import attach as playable
+                wrapped=playable(dimension(wrapped),path)
+            if 'visible_contact'in features:
+                from visible_contact import attach as defend
+                wrapped=defend(wrapped)
             return wrapped
         e.add_entry_control=add_entry_control
         if hasattr(e,'Repeated'):e.Repeated=e.add_entry_control(e.Repeated)
@@ -623,11 +648,17 @@ def install(e,path,variant='learn'):
         Supported=learn_option(Supported,path,'ongoing' in features)
     if 'scope_inputs' in features:
         from .command_scope import install as scoped_control
-        Supported=scoped_control(e,Supported)
+        Supported=scoped_control(e,Supported,'respond_during_plan' in features)
     if 'intentional_tap'in features:
         from intentional_tap import attach as separate_presses
         separate_presses(e)
     if 'need_response'in features:
         from point_query import attach as add_lookup
         Supported=add_lookup(e,Supported,'point_search'in features)
+    if 'respond_during_plan' in features:
+        from control_tempo import attach as use_tempo
+        Supported=use_tempo(e,Supported)
+    if 'usable_commands'in features:
+        from usable_commands import bind as focus_choices
+        Supported=focus_choices(e,Supported)
     e.MODEL_AGENT=Supported

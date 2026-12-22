@@ -29,16 +29,17 @@ def render():
     fig, axs = plt.subplots(n, 3, figsize=(10.8, 2.18*n + 1.82), squeeze=False)
     fig.subplots_adjust(left=.07, right=.957, top=.80 if n>2 else .772, bottom=.133 if n>2 else .158,
                         wspace=.34, hspace=.92)
-    fig.text(.062, .924, f"{current} in {len(games)} practice games", fontsize=19, weight="bold")
-    fig.text(.062, .878, "Local 27B model   /   One ten-minute run per game   /   Each panel uses its own scoring scale",
+    fig.text(.062, .924, f"{current} in {len(games)} practice sessions", fontsize=19, weight="bold")
+    fig.text(.062, .878, "Local 27B model   /   A separate scale for each task   /   Fewer moves are better on the two move counters",
              fontsize=10.4, color=MUTED)
     x = np.arange(1, 11)
     for ax, game in zip(axs.flat, games):
         y = np.array(game["minutes"])
-        first = np.flatnonzero(y == y.max())[0]
+        best = y.min() if game.get("lower") else y.max()
+        first = np.flatnonzero(y == best)[0]
         ax.set_title(game["name"], loc="left", pad=12, weight="bold", fontsize=10.8)
         ax.text(0, 1.015, game["unit"].capitalize(), transform=ax.transAxes, color=MUTED, fontsize=8.5)
-        ax.text(1, 1.152, number(y.max()), transform=ax.transAxes, ha="right", weight="bold",
+        ax.text(1, 1.152, number(best), transform=ax.transAxes, ha="right", weight="bold",
                 fontsize=11.5, color=BLUE)
         ax.spines[:].set_visible(False)
         ax.set_xticks([1, 5, 10])
@@ -56,7 +57,7 @@ def render():
             ax.scatter([x[first]], [y[first]], s=48, c=ORANGE, marker="D", edgecolors="white", lw=.8, zorder=4)
     for ax in list(axs.flat)[len(games):]:
         ax.set_visible(False)
-    fig.text(.062, .044, "Horizontal axes show game minutes. Orange diamonds mark the first minute when the final best score was reached.",
+    fig.text(.062, .044, "Each point shows the best result up to that minute. An orange diamond marks the first minute with the final result.",
              fontsize=9.4, color=MUTED)
     for ext in ["png", "pdf"]:
         fig.savefig(ROOT / f"docs/figures/games.{ext}", dpi=300,

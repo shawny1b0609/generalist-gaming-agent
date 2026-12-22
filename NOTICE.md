@@ -4,20 +4,29 @@ Original additions by shawnYiB are available under the [MIT license](LICENSE). T
 
 ## Policy
 
-Glimmer builds on Shelter and adapts [GGA Agent v22](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) by Ertuğrul Özer. The public notebook code retains the [Apache License 2.0](licenses/Apache-2.0.txt) and the credits in the notebooks. Our changes cover the offline operator setup, numeric-key parsing, visual controllers, input selection, counter detection, timed pointer sequences, motion prediction, startup checks and the export of the sample dispatch by ID.
+Lattice builds on Glimmer and adapts [GGA Agent v22](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) by Ertuğrul Özer. The public notebook code retains the [Apache License 2.0](licenses/Apache-2.0.txt) and the credits in the notebooks. Our changes cover the offline operator setup, numeric-key parsing, visual controllers, input selection, counter detection, timed pointer sequences, motion prediction, board recognition, move simulation, card memory, startup checks and the export of the sample dispatch by ID.
 
 The notebook builds on [QwenFN](https://www.kaggle.com/code/nihilisticneuralnet/gga-qwenfn-agent), [Thinking Coach, Fast Actor](https://www.kaggle.com/code/kindasomethin/gga-0-399-thinking-coach-fast-actor), [Tong Hui Kang’s sample solvers](https://www.kaggle.com/code/huikang/gga-public-solver) and the [digit-key study](https://www.kaggle.com/code/goodpjw2008/gga-digit-key-fix-lb-noise-study-lb-0-388).
 
-Qwen3.8-Flash-Next weights remain subject to the Qwen Community License 1.0. The setup uses Intel quantization, the Albucino drafter, dfranzen’s packaging and SGLang wheels, and a Python build supplied by carsonrodrigues. The [manifest](agent/release.json) identifies these separately obtained dependencies. No weights, compiled GPU cache, Kaggle competition data or SDK are distributed here.
+Qwen3.8-Flash-Next weights remain subject to the Qwen Community License 1.0. The setup uses the [W4A16 model with FP8 per-layer embeddings](https://www.kaggle.com/models/dfranzen/albucino-qwen3.8-flash-next-w4a16-fp8ple), the Albucino drafter, dfranzen’s packaging and SGLang wheels, and a Python build supplied by carsonrodrigues. The [manifest](agent/release.json) identifies these separately obtained dependencies. No weights, compiled GPU cache, Kaggle competition data or SDK are distributed here.
 
-Glimmer’s [asset inventory](agent/assets.json) lists all required files and their checksums. It references the [all-MiniLM-L6-v2 encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [PaddleOCR models distributed through RapidAI](https://github.com/RapidAI/RapidOCR/blob/main/python/MODEL_LICENSES.md) under Apache 2.0, and [ONNX Runtime](https://github.com/microsoft/onnxruntime) under MIT. The checkpoints and runtime files remain outside the repository.
+Lattice’s [asset inventory](agent/assets.json) lists all required files and their checksums. It references the [all-MiniLM-L6-v2 encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [PaddleOCR models distributed through RapidAI](https://github.com/RapidAI/RapidOCR/blob/main/python/MODEL_LICENSES.md) under Apache 2.0, and [ONNX Runtime](https://github.com/microsoft/onnxruntime) under MIT. The checkpoints and runtime files remain outside the repository.
 
 ## Games
 
-Glimmer uses the games linked below, including titles from [100 Games](https://github.com/NnopponS/100-games). Other practice environments came from the [GGA Practice Pack](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack) and [Open Jam collection](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set). The project records gameplay and replays agent inputs. The original creators retain their rights to each game. Game visuals are excluded from the project MIT license.
+The gallery includes the games linked below, including titles from [100 Games](https://github.com/NnopponS/100-games). Other practice environments came from the [GGA Practice Pack](https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack) and [Open Jam collection](https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set). The project records gameplay and replays agent inputs. The original creators retain their rights to each game. Game visuals are excluded from the project MIT license.
 
 | Game and upstream source | Terms |
 |---|---|
+| [Pipe Connect](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/64-pipe-connect) | [MIT](licenses/study_pipes.txt) |
+| [Memory Match](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/06-memory-match) | [MIT](licenses/study_pairs.txt) |
+| [Maze Runner](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/25-maze-runner) | [MIT](licenses/study_maze.txt) |
+| [2048 · points](https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc) | [MIT](licenses/holdout_2048.txt) |
+| [2048 · tile](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/09-2048) | [MIT](licenses/study_equal.txt) |
+| [Lights Out](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/32-lights-out) | [MIT](licenses/study_lights.txt) |
+| [Ski Slope](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/43-ski-slope) | [MIT](licenses/arcade_ski_slope.txt) |
+| [Catch Falling](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/40-catch-falling) | [MIT](licenses/arcade_catch_falling.txt) |
+| [Rhythm Tap](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/58-rhythm-tap) | [MIT](licenses/cue_rhythm.txt) |
 | [Ghost Catch](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/94-ghost-catch) | [MIT](licenses/motion_ghost_catch.txt) |
 | [Treasure Dive](https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/92-treasure-dive) | [MIT](licenses/arcade_treasure_dive.txt) |
 | [Neon Siege](https://github.com/AbdelazizAhmedMohamedAhmed/shooter-game/tree/b468a2ba761889957bd6a34540a644fba90ee177) | [MIT](licenses/drill_siege.txt) |

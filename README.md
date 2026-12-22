@@ -1,34 +1,34 @@
-# Glimmer · Generalist Gaming Agent
+# Lattice · Generalist Gaming Agent
 
-**Kaggle public score 0.394** · [Watch the agent play](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Method](METHOD.md) · [Source](agent/)
+**Kaggle public score 0.400** · [Watch the agent play](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Method](METHOD.md) · [Code](agent/)
 
-Glimmer reads a game’s objective and controls, then plays from pixels. In Ghost Catch, the cursor carries a flashlight. Glimmer spots a faint moving shape, points the beam at it and clicks where it expects the shape to be 50 milliseconds later.
+Lattice plays from a short description, the controls and the screen. When a puzzle has a grid, the agent looks for repeated shapes to find the cells. It predicts what a move will change, makes the move and checks the next image.
 
-| [Aim in low light](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_motion_ghost_catch) | [Collect and return](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_treasure_dive) | [Time the arrow keys](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_dance_arrows) |
+| [Plan a push](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_black_hole_square) | [Connect pipes](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_study_pipes) | [Aim and fire](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_drill_siege) |
 |---|---|---|
-| [![Ghost Catch](docs/play/glimmer_motion_ghost_catch.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_motion_ghost_catch) | [![Treasure Dive](docs/play/glimmer_arcade_treasure_dive.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_treasure_dive) | [![Dance Arrows](docs/play/glimmer_arcade_dance_arrows.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_arcade_dance_arrows) |
-| 1,581 points | 730 banked points | 189 consecutive hits |
+| [![Black Hole Square](docs/play/lattice_black_hole_square.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_black_hole_square) | [![Pipe Connect](docs/play/lattice_study_pipes.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_study_pipes) | [![Neon Siege](docs/play/lattice_drill_siege.jpg)](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_drill_siege) |
+| 17 puzzles solved | 100% of tiles powered | 3,060 points |
 
-The [gallery](https://shawny1b0609.github.io/generalist-gaming-agent/) shows nine local Glimmer sessions with a 27B model. Open **Inspect commands** to slow down the first two minutes and step through each input. Switch to **Original observations** to see the full ten-minute run at 30-second intervals. In [Neon Siege](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_drill_siege), Glimmer kept moving the pointer but never entered the arena.
+The [gallery](https://shawny1b0609.github.io/generalist-gaming-agent/) includes 12 local Lattice sessions. Open **Inspect commands** to step through the first two minutes. **Original observations** shows frames from the full ten minutes. In [Fishing](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_arcade_fishing), the agent finished without a catch.
 
-[![Best value by minute in nine external games](docs/figures/games.png)](docs/figures/games.pdf)
+## Can the agent play when the brief leaves out the board size?
 
-## Does moving before clicking help?
+In one 2048 task, an earlier prototype scored 2,780 points. Lattice inferred the grid from the screen and scored 20,368. In a second task that gave the dimensions, the two scores were 24 points apart.
 
-In Ghost Catch, moving the light before the click and adjusting for target motion raised the score in three matched openings. The score more than doubled in two of them. The 100 ms delay scored highest in all three. Glimmer uses the 50 ms setting. [See the comparison and its limits](METHOD.md#when-should-the-button-go-down).
+[![Eight paired board tasks with each score in its original units](docs/figures/boards.png)](docs/figures/boards.pdf)
 
-[![Direct clicks and two click delays across three openings](docs/figures/timing.png)](docs/figures/timing.pdf)
+Each pair used the same starting image and a local 27B model. The eight tasks cover seven game implementations. We ran each controller once per task. [Protocol, limitations and data](METHOD.md#paired-board-trials)
 
 ## Competition result
 
-Submission `60203946` scored **0.394** on the [public leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard), up from Shelter’s 0.391. The first recorded rank was **426 of 3,250** on 21 December 2026 at 12:31 UTC.
+[Submission `60242106`](https://www.kaggle.com/code/shawnyib/gga-lattice?scriptVersionId=386152465) scored **0.400**, up from Glimmer’s 0.394. The first recorded [public rank](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard) was **325 of 3,314** on 22 December 2026 at 06:42 UTC.
 
-The submitted agent uses a 125B vision-language model, fast visual controllers and separate solvers for the four public examples. Kaggle reports a single score. We cannot tell how much each change contributed. Sixteen different games determine the private ranking.
+The submitted agent uses a 125B vision-language model, fast visual controllers and separate solvers for the four public examples. Kaggle reports a single score across the public games. The contribution of individual changes is unknown. Sixteen different games determine the private ranking.
 
-## Inspect the agent
+## Explore the project
 
-- [Decision code](agent/assist/entry.py) and [notebook](agent/agent.ipynb)
-- [Build and verify the source](METHOD.md#build-the-source) · [Dependency inventory](agent/assets.json)
-- [All submissions and rank history](RESULTS.md) · [Credits and licenses](NOTICE.md)
+- [How the agent plays](METHOD.md) · [Twelve score histories](docs/figures/games.pdf)
+- [Decision code](agent/assist/entry.py) · [Notebook](agent/agent.ipynb) · [Build and verify](METHOD.md#build-the-source)
+- [All submissions and rank history](RESULTS.md) · [Dependencies](agent/assets.json) · [Credits](NOTICE.md)
 
-Only a higher official public score changes the featured release. Model weights are excluded from this repository.
+Only a higher official public score changes the featured release. This repository includes the source and excludes model weights and competition data.

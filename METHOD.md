@@ -1,4 +1,4 @@
-# How Glimmer plays
+# How Lattice plays
 
 [Watch gameplay](https://shawny1b0609.github.io/generalist-gaming-agent/) · [Scores and ranks](RESULTS.md) · [Code](agent/)
 
@@ -35,27 +35,24 @@ The game advances at 20 frames per second. Instructions take effect at the next 
 | Is the round over? | Look for an ending and a compatible replay instruction before a retry. | [End screen](agent/assist/read_ending.py) |
 | What if the layout is unfamiliar? | The general model can act directly or revise a controller during play. | [Main notebook](agent/agent.ipynb) · [Routing](agent/assist/shared_response.py) |
 
-The general model in submission `60203946` is Qwen3.8-Flash-Next (125B). The four distributed examples use separate upstream solvers selected by the supplied identifier. These examples contribute to the public score. Each official run yields an aggregate result, so a component's effect on a hidden game is unknown.
+The general model in submission `60242106` is Qwen3.8-Flash-Next (125B). This submission uses the W4A16 package with FP8 per-layer embeddings. The four distributed examples use separate upstream solvers selected by the supplied identifier. These examples contribute to the public score. Each official run yields an aggregate result, so a component's effect on a hidden game is unknown.
 
-### When should the button go down?
+### Paired board trials
 
-In [Ghost Catch](https://shawny1b0609.github.io/generalist-gaming-agent/#play-glimmer_motion_ghost_catch), moving the pointer shines a light. A ghost can move between the moment the light arrives and the moment the button goes down. Glimmer compares two observations, matches faint shapes by size and contrast, and estimates where each shape will be after 200 ms. It skips areas where it has detected a score or timer.
+Consider a puzzle in which clicking an arrow pushes the neighboring tile. One wrong assumption about that neighbor can invalidate the rest of a plan. The agent reads the arrows and occupied cells, tries legal moves on a copy of the board, then sends a single click. It reads the board again before continuing. [Watch the first 14 puzzles](https://shawny1b0609.github.io/generalist-gaming-agent/#play-lattice_black_hole_square). Lattice solved 17 puzzles in 147 seconds and got no further in the remaining 453 seconds.
 
-Here is command 3 in the [recorded inputs](docs/play/glimmer_motion_ghost_catch.json), starting at 1.60 seconds. A single reply schedules all three steps.
+| Question | What the agent does | Code |
+|---|---|---|
+| Which objects form the board? | Find regularly spaced rows and columns even when the brief omits the grid size. | [Cell layout](agent/assist/cell_lattice.py) · [Board size](agent/assist/board_spacing.py) |
+| What else will move? | Simulate the push and check the next arrangement against the screen. | [Tile transitions](agent/assist/directed_tiles.py) |
+| Which cards match? | Save a small image of each revealed face with its position. Check which cards turn back over. | [Card memory](agent/assist/matched_cards.py) |
+| Where does this path lead? | Read openings in walls or pipe ends. Check the position or orientation after each input. | [Connections](agent/assist/connection_grid.py) · [Moves](agent/assist/network_moves.py) |
 
-| Offset | Pointer position in pixels | Left button | Duration |
-|---:|---:|---|---:|
-| 0 ms | (882, 428) | Up | 50 ms |
-| 50 ms | (880, 426) | Down | 50 ms |
-| 100 ms | (880, 426) | Up | 100 ms |
+[![Results for the eight paired board tasks](docs/figures/boards.png)](docs/figures/boards.pdf)
 
-The agent predicts the second position before sending the reply. It gets no new observation between these steps.
+The [paired data](docs/data/lattice-boards.json) gives both controller hashes, the opening image hash, the seed and one log hash for each run. We compared Lattice with a development prototype from before the board changes. The [previous public release](https://github.com/shawny1b0609/generalist-gaming-agent/tree/glimmer-0.394) is a different controller. Both arms used the same local 27B backend and a ten-minute game clock.
 
-[![Three matched openings in Ghost Catch under direct clicks and two pointer delays](docs/figures/timing.png)](docs/figures/timing.pdf)
-
-We tested three input schedules on three openings. All three schedules for an opening used the same starting image and time limit. Moving before clicking raised the score in all three comparisons. The delayed schedules also adjusted the click position for motion, so these trials do not isolate the effect of waiting alone.
-
-**Glimmer uses 50 ms.** The 100 ms alternative scored higher in these three short trials. Each schedule ran once per opening. A separate ten-minute run of the released controller recorded 2,698 move-then-click sequences and one direct fallback on faint shapes. See the [timing data](docs/data/glimmer-timing.json).
+Lattice improved seven of eight task results. The two 2048 points tasks share a game implementation and have different briefs and test wrappers. Their contrast cannot isolate the effect of a single sentence. The third 2048 task measures the largest tile in another implementation. Memory Match and Lights Out report moves only after completion. An unfinished game has no move count. Each pair represents one opening, and we used these games during development. The experiment measures behavior on these tasks. Performance on hidden games remains unknown.
 
 ### What was trained?
 
@@ -63,14 +60,15 @@ Two small text models learn action requirements from labeled descriptions and ge
 
 ## What the replays show
 
-The [gallery data](docs/data/games.json) includes game sources, seeds, score units and hashes of the original logs. Titles have different scoring rules. Every session reports its own maximum, which can survive a restart.
+The [gallery data](docs/data/games.json) includes game sources, seeds, score units and hashes of the original logs. Titles have different scoring rules. Scores are tracked across restarts. The two move counters favor fewer moves after a successful finish.
 
-- **Glimmer** shows nine ten-minute sessions on external practice games. Each uses the 27B local backend and the controller in the [release manifest](agent/release.json). The video covers the first two minutes. The stills span the session. Each curve represents one run per title. These runs include games used during development.
+- **Lattice** shows 12 sessions with the [released controller](agent/release.json) and a 27B local model. Seven are the Lattice runs in the board comparison, excluding the 2048 task with dimensions supplied. Five use reworded instructions for aiming, steering, catching, rhythm and fishing. The gallery labels those sessions individually.
+- **Glimmer** archives nine local sessions and a [comparison of click timing](docs/data/glimmer-timing.json). The [manifest](docs/data/glimmer.json) identifies the controller.
 - **Shelter** archives six ten-minute runs with a 27B local backend and the [previous controller](docs/data/shelter.json).
-- **Kite** archives nine ten-minute sessions from the previous best. Two clips were reconstructed by replaying timed inputs. Their minute scores match at 60 and 120 seconds. The other seven show the original stills. The data file records image comparisons for the reconstructions.
+- **Kite** archives nine ten-minute sessions from that release. Two clips were reconstructed by replaying timed inputs. Their minute scores match at 60 and 120 seconds. The other seven show the original stills. The data file records image comparisons for the reconstructions.
 - **Kite controls** archives four two-minute tests with model fallback disabled. The [previous release](https://github.com/shawny1b0609/generalist-gaming-agent/tree/kite-0.386) documents that setup.
 
-Videos show up to five observations per game second. Missing frames hold the previous observation. The first available image fills the initial gap. The input readout summarizes the last accepted command other than `skip`. Open **Inspect commands** in a Glimmer video to step through the inputs. Each offset is relative to an accepted command. A later command may interrupt the planned sequence. The adjacent JSON contains the individual key and pointer inputs. The stills report the best value at the last completed minute.
+Videos show up to five observations per game second. Missing frames hold the previous observation. The first available image fills the initial gap. The input readout summarizes the last accepted command other than `skip`. Open **Inspect commands** in a Lattice or Glimmer video to step through the inputs. Each offset is relative to an accepted command. A later command may interrupt the planned sequence. The adjacent JSON contains the individual key and pointer inputs. The stills report the best value at the last completed minute.
 
 ## Build the source
 
@@ -81,7 +79,7 @@ python -m unittest discover -s tests
 python scripts/build.py --owner YOUR_KAGGLE_HANDLE
 ```
 
-The builder writes private notebook configurations for the GPU operators and agent, plus the source dataset under `build/source`. It assembles the 238 editable [Python files](agent/assist/) and updates the notebook's source checksum. The public export routes sample games by ID and omits the upstream copies of the competition briefs.
+The builder writes private notebook configurations for the GPU operators and agent, plus the source dataset under `build/source`. It assembles the 263 editable [Python files](agent/assist/) and updates the notebook's source checksum. The public export routes sample games by ID and omits the upstream copies of the competition briefs.
 
 For a byte-for-byte comparison with the archived submission notebook, supply the unmodified [ozertuu v22 notebook](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) matching the SHA-256 in the manifest. This restores one upstream dispatch cell.
 
@@ -98,6 +96,7 @@ python -m pip install -r figures/requirements.txt
 python scripts/record.py
 python figures/gen_fig_progress.py
 python figures/gen_fig_games.py
+python figures/gen_fig_boards.py
 python figures/gen_fig_timing.py
 python -m http.server 8000 --directory docs
 ```

@@ -1,6 +1,6 @@
 # Kaggle results
 
-**Glimmer · 0.394**  ·  2026-12-21 20:31 UTC+8  ·  Public rank **426 / 3,250**
+**Lattice · 0.400**  ·  2026-12-22 14:42 UTC+8  ·  Public rank **325 / 3,314**
 
 [Agent and gameplay](README.md) · [Data](docs/data/results.json) · [Live leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard)
 
@@ -14,6 +14,7 @@ Points show archived leaderboard snapshots. Lines connect observations. Times ar
 
 | Agent | Score | Change | First observed rank |
 |---|---:|---|---:|
+| Lattice | 0.400 | Read the grid from the screen, predict how a move changes it and check the next image. | 325 / 3,314 |
 | Glimmer | 0.394 | Move the pointer to reveal faint targets before clicking. Exclude moving counters. | 426 / 3,250 |
 | Shelter | 0.391 | Calibrate lane positions and check whether a moving threat is in range. | 476 / 3,198 |
 | Kite | 0.386 | Add drag geometry, card moves and shape matching. | 419 / 2,682 |
@@ -28,6 +29,8 @@ Bold entries set a new public best. Unscored runs are labeled. A single run cann
 
 | Submitted | Run | Score | Change | ID |
 |---|---|---:|---|---:|
+| 2026-12-22 08:01 | **Lattice** | 0.400 | Read the grid from the screen, predict how a move changes it and check the next image. | 60242106 |
+| 2026-12-22 01:49 | Helix | 0.377 | Separate the firing direction from steering and recheck the screen after a loss. | 60231540 |
 | 2026-12-21 14:21 | **Glimmer** | 0.394 | Move the pointer to reveal faint targets before clicking. Exclude moving counters. | 60203946 |
 | 2026-12-21 10:21 | Leadmark | 0.375 | Predict where a clickable target will be when the input arrives. | 60195163 |
 | 2026-12-21 08:00 | Rejoin | 0.364 | Recheck the end of a round and look for new targets after unloading. | 60188745 |
@@ -68,6 +71,12 @@ Ranks belong to the team at the time of each snapshot. A score can stay fixed wh
 
 | Observed | Score | Rank | Teams |
 |---|---:|---:|---:|
+| 2026-12-22 14:42 | 0.400 | 325 | 3,314 |
+| 2026-12-22 08:46 | 0.394 | 436 | 3,285 |
+| 2026-12-22 06:56 | 0.394 | 435 | 3,282 |
+| 2026-12-22 04:16 | 0.394 | 434 | 3,274 |
+| 2026-12-22 01:51 | 0.394 | 433 | 3,267 |
+| 2026-12-21 23:24 | 0.394 | 432 | 3,259 |
 | 2026-12-21 20:31 | 0.394 | 426 | 3,250 |
 | 2026-12-21 18:22 | 0.391 | 487 | 3,240 |
 | 2026-12-21 14:24 | 0.391 | 485 | 3,230 |

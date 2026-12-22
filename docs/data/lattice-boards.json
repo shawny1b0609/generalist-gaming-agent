@@ -1,0 +1,147 @@
+{
+  "backend": "27B local",
+  "seconds": 600,
+  "controller_sha256": {
+    "before": "8162e324f4a13c9d82cfe401f192c22d8c23b7f8f90d9c74a582ce9d9659d287",
+    "lattice": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086"
+  },
+  "description": "One matched starting image and seed per task. The earlier prototype predates the board routines. Two tasks use the same 2048 source. Missing values indicate no recorded completion. For moves, fewer is better. For maze size, 15 means the 15 by 15 board was solved.",
+  "tasks": [
+    {
+      "game": "black_hole_square",
+      "title": "Black Hole Square",
+      "unit": "levels",
+      "first_screen_sha256": "c757250425a76e6e986ab8e69f5de12aefcdd4a5b415aef35e6cc25bedfa699e",
+      "seed": 836924,
+      "before": {
+        "value": 0,
+        "reached_s": 0.95,
+        "log_sha256": "c2da986904c4e8baf0a3f1c8ee7e915d2019b95aa9e4d3c7b73706579e67ce5e"
+      },
+      "lattice": {
+        "value": 17,
+        "reached_s": 147.0,
+        "log_sha256": "a336ca172f7f72c40ebfeed4143130f732e19bf932e60a3a41aaff9cc6e50dc9"
+      }
+    },
+    {
+      "game": "holdout_2048",
+      "title": "2048 · grid size omitted",
+      "unit": "points",
+      "first_screen_sha256": "42b9dc7f5b56fc3e9460e2e5e55b1fea3f47ab3dbf9f5f8c06f2eb9aff06daa0",
+      "seed": 836924,
+      "before": {
+        "value": 2780,
+        "reached_s": 184.45,
+        "log_sha256": "0a77ae5cff4dc8f2159114b5bcd5b1e1cdba7c83ade11376f163bcf48158378e"
+      },
+      "lattice": {
+        "value": 20368,
+        "reached_s": 580.0,
+        "log_sha256": "e64c07f8ce214a11130e72ef043e284a5500bdd61fd40290cec878edd5691ec9"
+      }
+    },
+    {
+      "game": "study_equal",
+      "title": "2048 · second implementation",
+      "unit": "largest tile",
+      "first_screen_sha256": "655b6d6e455f7cc122108adbb392d4d86a090a84a823fc83d9d2941d18030be7",
+      "seed": 836924,
+      "before": {
+        "value": 256,
+        "reached_s": 147.35,
+        "log_sha256": "a7ed6573268b9d60ea89cc0e644de894f35d4486cb2b521cba1dfc71adbe4dbd"
+      },
+      "lattice": {
+        "value": 2048,
+        "reached_s": 579.8,
+        "log_sha256": "10aa2ad720576bef9717fa5ace07b0a5fab369e41fb9a02eddd843737f6108b2"
+      }
+    },
+    {
+      "game": "study_pairs",
+      "title": "Memory Match",
+      "unit": "moves",
+      "first_screen_sha256": "2c1072b23c6f67d851feb5484f9044f0be85b5c23a54c3f31090df2916a2f439",
+      "seed": 836924,
+      "before": {
+        "value": null,
+        "reached_s": null,
+        "log_sha256": "e6841b370e6ef1905f2b6d14070eb9256382aacf0d8cd9800cbc451a51a4d376"
+      },
+      "lattice": {
+        "value": 16,
+        "reached_s": 34.45,
+        "log_sha256": "d0c9a04934345288141d101088f455869b6f7c18ebef124dfa1116935feaa421"
+      }
+    },
+    {
+      "game": "study_lights",
+      "title": "Lights Out",
+      "unit": "moves",
+      "first_screen_sha256": "c0c48ec7ea5fb4f4e39260e3db127573f03d8231523801b5d07e6b1758654a3b",
+      "seed": 836924,
+      "before": {
+        "value": null,
+        "reached_s": null,
+        "log_sha256": "859a54b55a89e753b9c2c88e846aac4fca526e5c8624c82ca155ed6232a562c0"
+      },
+      "lattice": {
+        "value": 11,
+        "reached_s": 6.9,
+        "log_sha256": "10a1610e29d7d7379a9355024fd4df5a71676b6aca7ac6c759e1a20b6aba90e0"
+      }
+    },
+    {
+      "game": "study_pipes",
+      "title": "Pipe Connect",
+      "unit": "powered %",
+      "first_screen_sha256": "37a8e71f9225921e45e2bae88b0990331835344647cdd91441342f2b4d24e1c4",
+      "seed": 836924,
+      "before": {
+        "value": 24.489795918367346,
+        "reached_s": 5.0,
+        "log_sha256": "a98db2a951221ca4916bcdb6102bd7a3e7d1101e9bf1c9f87b5464cbf5963914"
+      },
+      "lattice": {
+        "value": 100,
+        "reached_s": 28.8,
+        "log_sha256": "6ec5f619e1c3399a69f9a3432e38161d63cbcf5e080b26639e92dd5ed5105ebf"
+      }
+    },
+    {
+      "game": "study_maze",
+      "title": "Maze Runner",
+      "unit": "maze size",
+      "first_screen_sha256": "8916978d1b416cf10b120a0ed12e6ab6177bb23959e9e9c9389cae4dd0e89326",
+      "seed": 836924,
+      "before": {
+        "value": 0,
+        "reached_s": 1.0,
+        "log_sha256": "0380696338991692010d6b53925e62d7b45b3983ab0acc228776add867251856"
+      },
+      "lattice": {
+        "value": 15,
+        "reached_s": 56.0,
+        "log_sha256": "51f3e33c65081afb96cfc45ec54d140f3969ee5229a622a0273bca49eb349cf0"
+      }
+    },
+    {
+      "game": "g2048",
+      "title": "2048 · grid size given",
+      "unit": "points",
+      "first_screen_sha256": "3f134cc62db23d8c1021cf518830e81a49afa63cdf66ac803065dbbae779c912",
+      "seed": 836924,
+      "before": {
+        "value": 16200,
+        "reached_s": 600.0,
+        "log_sha256": "8601884e67ae237ab66bcde0b8f5dfc40794d0eccf9435334cda0c7266fee622"
+      },
+      "lattice": {
+        "value": 16176,
+        "reached_s": 600.0,
+        "log_sha256": "9cf4d187f0a082b0cc936d61407079f4f854ba13e77a898bdec30809f2b8386a"
+      }
+    }
+  ]
+}

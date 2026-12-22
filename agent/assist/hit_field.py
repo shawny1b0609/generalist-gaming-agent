@@ -247,7 +247,7 @@ class Hit:
         if t-self.hit>5 and not (self.track.cue and t-self.hit<11 and self.track.pred):return
         return Action('skip',meta=dict(skill='observe'))
 
-def attach(base,path,extended=False,contrast=False):
+def attach(base,path,extended=False,contrast=False,longer=False):
     from .screen_text import ScreenText
     from .cue_match import press_shape
     class Foreground(base):
@@ -276,7 +276,7 @@ def attach(base,path,extended=False,contrast=False):
                                     mode='single' if kind=='precision' else 'duplicate'
                                     if contrast:
                                         offered={v.get('name')if isinstance(v,dict)else getattr(v,'name',None)for v in tools}
-                                        if kind=='reveal' and {'move','sequence'}<=offered:mode='settle'
+                                        if kind=='reveal' and {'move','sequence'}<=offered:mode='settle2' if longer else 'settle'
                                     self._chase=Contact(ScreenText(path,0,1),kind,mode)
                 if self._chase is not None:
                     answer=self._chase.step(o)

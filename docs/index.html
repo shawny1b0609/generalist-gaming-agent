@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Explore Glimmer’s controller in external games. Watch game footage, inspect timed inputs and track the public Kaggle score.">
-  <title>Glimmer · Generalist Gaming Agent</title>
+  <meta name="description" content="Explore Lattice’s controller in external games. Watch game footage, inspect timed inputs and track the public Kaggle score.">
+  <title>Lattice · Generalist Gaming Agent</title>
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
 </head>
@@ -18,11 +18,11 @@
   <section class="intro">
     <div>
       <p class="kicker">Kaggle · Generalist Gaming Agent</p>
-      <h1>Glimmer</h1>
-      <p class="deck">A moving cursor can reveal a target. Glimmer estimates where to point, then times the click as a separate action.</p>
+      <h1>Lattice</h1>
+      <p class="deck">Lattice reads a game’s instructions and plays from pixels. In a puzzle it finds the board, predicts what a move will change and checks the next image.</p>
     </div>
     <div class="metrics">
-      <div><span>Best public score</span><strong id="score">0.394</strong></div>
+      <div><span>Best public score</span><strong id="score">0.400</strong></div>
       <div><span>Public rank</span><strong id="rank">—</strong></div>
       <small id="asof">Loading the latest recorded snapshot…</small>
     </div>
@@ -31,13 +31,14 @@
     <div class="sectionhead"><h2>Watch the agent play</h2><span id="counts"></span></div>
     <div class="theater">
       <aside><div class="switch releases" aria-label="Choose a recorded version">
-        <button type="button" id="local" aria-pressed="true">Glimmer</button>
+        <button type="button" id="local" aria-pressed="true">Lattice</button>
+        <button type="button" id="glimmer" aria-pressed="false">Glimmer</button>
         <button type="button" id="shelter" aria-pressed="false">Shelter</button>
         <button type="button" id="agent" aria-pressed="false">Kite</button>
         <button type="button" id="control" aria-pressed="false">Kite controls</button>
       </div><label class="compact">Game <select id="choose"></select></label><div class="library" id="library"></div></aside>
       <div class="viewer">
-        <div class="viewerhead"><div><span class="label" id="genre"></span><h3 id="title">Ghost Catch</h3></div>
+        <div class="viewerhead"><div><span class="label" id="genre"></span><h3 id="title">Black Hole Square</h3></div>
           <div class="peak"><span class="label" id="bestlabel">Session best</span><b id="peak"></b></div></div>
         <div class="tabs" id="tabs"><button id="clip" type="button">First two minutes</button><button id="stills" type="button">Original observations</button></div>
         <div class="screen">
@@ -72,21 +73,21 @@
         <div class="source"><a id="original">Game source ↗</a><a id="evidence">Run data ↗</a><span id="seed"></span></div>
       </div>
     </div>
-    <p class="sub">Glimmer and Shelter use a local 27B model here. Their Kaggle submissions use 125B. These external games each have their own scoring unit. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md#what-the-replays-show">How the recordings were made ↗</a></p>
+    <p class="sub">Lattice, Glimmer and Shelter use a local 27B model here. Their Kaggle submissions use 125B. These external games each have their own scoring unit. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md#what-the-replays-show">How the recordings were made ↗</a></p>
   </section>
   <section id="method">
-    <p class="kicker">Inside Glimmer</p>
-    <h2>From a brief to an action</h2>
+    <p class="kicker">Inside Lattice</p>
+    <h2>How Lattice plays a puzzle</h2>
     <div class="steps">
-      <article><span>01</span><h3>Read the task</h3><p>The game gives a goal and controls. The agent sees pixels, elapsed time and the state of its own inputs.</p></article>
-      <article><span>02</span><h3>Choose a controller</h3><p>A fast routine can track motion or line up a shot. The vision-language model can act directly or write a short controller.</p></article>
-      <article><span>03</span><h3>Time the input</h3><p>New commands begin on a 200 ms grid. In Ghost Catch, Glimmer moves the light to a faint shape and clicks 50 ms later.</p></article>
+      <article><span>01</span><h3>Find the board</h3><p>The instructions may omit the grid size. Lattice looks for repeated shapes and measures the spaces between them.</p></article>
+      <article><span>02</span><h3>Try a move</h3><p>A single click can push a second tile. The agent tries the move on a copy of the board before it clicks.</p></article>
+      <article><span>03</span><h3>Check the screen</h3><p>The next image shows where the tiles landed. In Black Hole Square, Lattice solved 17 puzzles and stalled on the next one.</p></article>
     </div>
     <p class="sub">The four public examples have separate scripted solvers. The gallery uses the path for unfamiliar games. <a href="https://github.com/shawny1b0609/generalist-gaming-agent/blob/main/METHOD.md">Method and limitations ↗</a></p>
-    <figure><a href="figures/timing.pdf"><img loading="lazy" alt="Ghost Catch points in three openings. Direct clicks scored 675, 639 and 753. A 50 ms lead scored 1,527, 1,419 and 1,443. A 100 ms lead scored 1,627, 1,593 and 1,467." src="figures/timing.png"></a>
-    <figcaption>Each group uses the same opening and time limit. The delayed versions also adjust the click position for target movement. <a href="data/glimmer-timing.json">Timing data ↗</a></figcaption></figure>
-    <figure><a href="figures/games.pdf"><img loading="lazy" alt="Best game value at each minute for local Glimmer sessions" src="figures/games.png"></a>
-    <figcaption>Local Glimmer sessions, each scored in its native units. Select a figure to open the vector PDF.</figcaption></figure>
+    <figure><a href="figures/boards.pdf"><img loading="lazy" alt="Lattice improved seven of eight board tasks against an earlier prototype. Both programs scored about 16,200 points when the 2048 grid size was given." src="figures/boards.png"></a>
+    <figcaption>Eight tasks across seven game implementations. Each pair used the same starting image. The earlier prototype preceded the board changes. Each controller played once per task. <a href="data/lattice-boards.json">Paired data ↗</a></figcaption></figure>
+    <figure><a href="figures/games.pdf"><img loading="lazy" alt="Best game value at each minute for local Lattice sessions" src="figures/games.png"></a>
+    <figcaption>Local Lattice sessions, each scored in its native units. Select a figure to open the vector PDF.</figcaption></figure>
   </section>
   <section id="record">
     <p class="kicker">Competition record</p>

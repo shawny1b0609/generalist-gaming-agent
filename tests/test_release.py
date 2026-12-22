@@ -73,7 +73,7 @@ class ReleaseTest(unittest.TestCase):
                 self.assertRegex(g["record"],"^[a-f0-9]{64}$")
                 if g["kind"] in ("agent","local"):
                     self.assertEqual(len(g["minutes"]),10)
-                    self.assertEqual(g["minutes"],sorted(g["minutes"]))
+                    self.assertEqual(g["minutes"],sorted(g["minutes"], reverse=g.get("lower", False)))
                     self.assertEqual(g["minutes"][-1],g["peak"])
                     self.assertEqual(len(g["screens"]),20)
                     for step in g["screens"]:
@@ -95,9 +95,10 @@ class ReleaseTest(unittest.TestCase):
                         self.assertEqual(tape["peak"],g["peak"])
                     elif g["kind"]=="local":
                         manifest = build.RELEASE
-                        if g["release"] == "Shelter":
-                            manifest = json.loads((SITE/"data/shelter.json").read_bytes())
-                        else:
+                        if g["release"] in {"Glimmer", "Shelter"}:
+                            archive = g["release"].lower() + ".json"
+                            manifest = json.loads((SITE/"data"/archive).read_bytes())
+                        if g["release"] != "Shelter":
                             self.assertTrue(tape["includes_idle_steps"])
                             self.assertTrue(all(isinstance(dt, (int,float)) and dt >= 0
                                                 for _, seq in tape["actions"] for _,dt in seq))
@@ -110,6 +111,29 @@ class ReleaseTest(unittest.TestCase):
                     else:
                         self.assertEqual(g["replay"]["minutes"],g["minutes"][:2])
                         self.assertEqual(tape["peak"],g["minutes"][1])
+
+    def test_paired_boards(self):
+        study = json.loads((SITE/"data/lattice-boards.json").read_bytes())
+        self.assertEqual(study["seconds"], 600)
+        self.assertEqual(study["controller_sha256"]["lattice"], build.RELEASE["policy"])
+        logs = set()
+        linked = 0
+        for row in study["tasks"]:
+            self.assertRegex(row["first_screen_sha256"], "^[a-f0-9]{64}$")
+            for arm in ["before", "lattice"]:
+                item = row[arm]
+                self.assertNotIn(item["log_sha256"], logs)
+                logs.add(item["log_sha256"])
+                self.assertEqual(item["value"] is None, item["reached_s"] is None)
+                if item["reached_s"] is not None:
+                    self.assertTrue(0 <= item["reached_s"] <= study["seconds"])
+            for g in GAMES:
+                if g["record"] == row["lattice"]["log_sha256"]:
+                    self.assertEqual(g["game"], row["game"])
+                    self.assertEqual(g["seed"], row["seed"])
+                    self.assertEqual(g["peak"], row["lattice"]["value"])
+                    linked += 1
+        self.assertEqual((len(logs), linked), (16, 7))
 
     def test_timing_evidence(self):
         trial = json.loads((SITE/"data/glimmer-timing.json").read_bytes())

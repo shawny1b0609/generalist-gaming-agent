@@ -129,6 +129,25 @@ BUNDLES['motion_clicks']=BUNDLES['linked_switches']|{'hit_field'}
 BUNDLES['direct_motion']=BUNDLES['motion_clicks']|{'click_effect'}
 BUNDLES['distance_effect']=BUNDLES['direct_motion']|{'calibrate_step'}
 BUNDLES['lit_target']=BUNDLES['distance_effect']|{'hover_reveal'}
+BUNDLES['local_target']=BUNDLES['lit_target']|{'see_target','longer_light'}
+BUNDLES['range_target']=BUNDLES['local_target']|{'keep_range'}
+BUNDLES['place_to_aim']=BUNDLES['local_target']|{'directional'}
+BUNDLES['sort_threat']=BUNDLES['place_to_aim']|{'ask_aim'}
+BUNDLES['sort_space']=BUNDLES['sort_threat']|{'keep_range'}
+BUNDLES['at_speed']=BUNDLES['place_to_aim']|{'respond_during_plan'}
+BUNDLES['brief_commands']=BUNDLES['at_speed']|{'usable_commands'}
+BUNDLES['turn_surface']=BUNDLES['place_to_aim']|{'rolling_faces'}
+BUNDLES['turn_pairs']=BUNDLES['turn_surface']|{'two_arrivals'}
+BUNDLES['read_and_align']=BUNDLES['sort_threat']|{'rolling_faces','two_arrivals','only_connected'}
+BUNDLES['fresh_round']=BUNDLES['place_to_aim']|{'fresh_round'}
+BUNDLES['turn_away']=BUNDLES['fresh_round']|{'watch_contact','rolling_faces','two_arrivals','only_connected'}
+BUNDLES['shelter_motion']=BUNDLES['protected']|{'watch_contact','fresh_round','see_target','directional','rolling_faces','two_arrivals','only_connected'}
+BUNDLES['precise_round']=BUNDLES['shelter_motion']|{'pair_read'}
+BUNDLES['signal_first']=BUNDLES['precise_round']|{'clock','show_when'}
+BUNDLES['glimmer_events']=BUNDLES['lit_target']|BUNDLES['signal_first']
+BUNDLES['shared_pickups']=BUNDLES['glimmer_events']|{'shared_pickups'}
+BUNDLES['cells']=BUNDLES['shared_pickups']|{'cells'}
+BUNDLES['visible_contact']=BUNDLES['shared_pickups']|{'visible_contact'}
 BUNDLES['concrete']=BUNDLES['consistent']|{'visible_queries'}
 BUNDLES['concrete_only']={'engine_only','visible_queries'}
 BUNDLES['ask_fast']=BUNDLES['concrete_only']|{'need_response'}
@@ -210,6 +229,8 @@ def modules(variant):
     if 'observed_passage'in p:
         found.extend('coupled_controls follow_opening travel_band moving_spot rail_motion crossing_choices linked_avoid linked_tracks movement_links repeated_input surface_units'.split())
     if 'scope_inputs' in p:found.append('command_scope')
+    if 'respond_during_plan' in p:found.append('control_tempo')
+    if 'usable_commands' in p:found.extend(['control_language','usable_commands'])
     if 'entry_limit'in p:found.append('entry_budget')
     if 'active_start' in p:found.append('active_start')
     if 'short_motion' in p:found.append('short_motion')
@@ -251,6 +272,9 @@ def modules(variant):
     if 'format' in p:found.append('coach_format')
     if 'icons' in p:found.extend('object_identity move_legal role_offer aim_objects piece_motion piece_policy piece_groups piece_match piece_language visual_legend pass_through responsive_travel'.split())
     if 'late_return'in p:found.append('visible_return')
+    if 'cells'in p:found.extend('cell_lattice board_spacing play_cells cell_actions linked_cells matched_cards directed_tiles connection_grid network_moves'.split())
+    if 'visible_contact'in p:found.extend(['visible_contact','motion_signals'])
+    if 'show_when'in p:found.extend('signal_window cue_use take_turn column_event contact_clock vertical_body repeated_input'.split())
     if 'clock'in p:found.extend('rendezvous drop_alignment lane_arrival contact_clock'.split())
     if 'angle'in p:found.extend('sight_drag round_marks aim_preview follow_point known_mark roll_tool travel_line aim_offset'.split())
     if 'route_click'in p:found.extend('click_route switch_network reflect_path'.split())
@@ -259,6 +283,15 @@ def modules(variant):
     if 'click_effect'in p:found.extend('click_intent click_outcomes'.split())
     if 'calibrate_step'in p:found.append('axis_distance')
     if 'hover_reveal'in p:found.extend('status_rows search_contrast'.split())
+    if 'see_target'in p:found.extend('motion_source moving_threats free_aim range_control'.split())
+    if 'directional'in p:found.append('directional_aim')
+    if 'ask_aim'in p:found.append('aim_labels')
+    if 'fresh_round'in p:found.append('round_inputs')
+    if 'pair_read'in p:found.append('label_pair')
+    if 'watch_contact'in p:found.extend(['input_momentum','path_contact'])
+    if 'see_target'in p or 'rolling_faces'in p:
+        found.extend('click_route switch_network reflect_path click_intent repeated_input'.split())
+    if 'rolling_faces'in p:found.extend(['radial_order','turning_slots','pivot_field'])
     if 'market'in p:found.append('inventory_amount')
     if 'cause_meter'in p:found.append('cause_meter')
     if 'resource_level'in p:found.append('resource_level')

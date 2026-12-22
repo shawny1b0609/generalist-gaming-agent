@@ -73,13 +73,17 @@ class Scope:
         return Action('skip',{},meta=act.meta),tuple(sorted(removed))
 
 @lru_cache(maxsize=48)
-def interpret(controls,description=''):
+def interpret(controls,description='',infer_device=True):
     clear,disabled=valid_clauses(controls)
     allowed=set(listed_keys(clear))-disabled
     fixed=bool(clear.strip())and not OPEN.search(clear)
     only_mouse=bool(re.search(r'\b(?:mouse[- ]only|no keyboard|keyboard (?:is )?(?:not used|disabled))\b',clear,re.I))
     no_pointer=bool(re.search(r'\b(?:no mouse|keyboard[- ]only|mouse (?:is )?(?:not used|disabled))\b',clear,re.I))
-    keyboard=bool(allowed)and(no_pointer or (fixed and not POINT.search(clear+' '+description)))and not only_mouse
+    # An "any key" introduction can leave the key list open without
+    # implying a mouse interface. Do not close other unlisted controls.
+    any_start=re.search(r'\b(?:press|hit|use) (?:any|a) key to (?:start|begin|play)\b',clear,re.I)
+    more_keys=infer_device and any_start and not re.search(r'\b(?:other actions|additional controls|type|input field|instructions|different controls)\b',clear,re.I)
+    keyboard=bool(allowed)and(no_pointer or ((fixed or more_keys)and not POINT.search(clear+' '+description)))and not only_mouse
     admin=set()
     intro=set()
     play=set()
@@ -103,16 +107,16 @@ def interpret(controls,description=''):
                and not re.search(r'\b(?:start(?! over)|begin|title|play now|click play|to play)\b',clear,re.I)and not OPEN.search(clear))
     return Scope(controls,frozenset(allowed-admin),frozenset(disabled),frozenset(admin),
             bool(keyboard),only_mouse,fixed,board,frozenset(intro-play-admin),frozenset(intro&play))
-def read(info):
-    return interpret(info.get('controls','')or'',info.get('description','')or'')
+def read(info,infer_device=True):
+    return interpret(info.get('controls','')or'',info.get('description','')or'',infer_device)
 
-def install(e,player):
+def install(e,player,infer_device=False):
     # Also guide the fallback generator. Its original brief and all original
     # screenshots remain available; guidance need not describe every action.
     class BriefPlayer(player):
         def _scoped_hint(self,info):
             memo=getattr(self,'_scope_note','')
-            hint=read(info).hint()
+            hint=read(info,infer_device).hint()
             return (hint+' '+memo).strip()
         def _act_prompt(self,info,el,refused,skey):
             msg=super()._act_prompt(info,el,refused,skey)
@@ -139,12 +143,12 @@ def install(e,player):
         def _menu_state(self,obs,scene):
             res=super()._menu_state(obs,scene)
             if self.on_menu and self.menu_now is self.opening and obs.elapsed_s<=e.PROBE_OPEN_S:
-                if read(obs.info).interactive:self.on_menu=False
+                if read(obs.info,infer_device).interactive:self.on_menu=False
             return res
         def step(self,obs,tools):
             out=super().step(obs,tools)
             try:
-                scope=read(obs.info)
+                scope=read(obs.info,infer_device)
                 cmd,removed=scope.limit(out)
                 support=getattr(self.gemma,'reaction',None)
                 if not removed:

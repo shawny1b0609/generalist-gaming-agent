@@ -1,5 +1,2141 @@
 [
   {
+    "brief": "original",
+    "lower": false,
+    "id": "lattice_black_hole_square",
+    "name": "Black Hole Square",
+    "genre": "Push puzzles",
+    "unit": "levels",
+    "note": "Clicking one piece can push several others. Lattice tests the entire move before clicking. It cleared 17 puzzles and stalled on the next one.",
+    "game": "black_hole_square",
+    "kind": "local",
+    "duration": 600,
+    "record": "a336ca172f7f72c40ebfeed4143130f732e19bf932e60a3a41aaff9cc6e50dc9",
+    "peak": 17,
+    "seed": 836924,
+    "video": "lattice_black_hole_square",
+    "source": {
+      "repo": "https://github.com/Quinten/black-hole-square/tree/4a760a0f3d182c833e345937a0fe4b7704afd737",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          552,
+          "(742, 552) → mouse.left+(742, 552)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1188,
+          "(973, 437) → mouse.left+(973, 437)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1772,
+          "(973, 552) → mouse.left+(973, 552)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2388,
+          "(742, 783) → mouse.left+(742, 783)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2936,
+          "(742, 437) → mouse.left+(742, 437)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "left click (626, 204)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4144,
+          "left click (974, 547)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4544,
+          "left click (1087, 775)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5136,
+          "left click (1087, 417)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5752,
+          "left click (973, 317)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6420,
+          "left click (1087, 432)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7076,
+          "left click (1087, 432)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7700,
+          "left click (626, 430)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8316,
+          "left click (626, 547)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8688,
+          "left click (973, 780)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9156,
+          "left click (973, 550)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          9656,
+          "left click (1087, 432)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10464,
+          "(800, 508) → mouse.left+(800, 508)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          10464,
+          "(800, 508) → mouse.left+(800, 508)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11860,
+          "left click (800, 500)"
+        ]
+      }
+    ],
+    "minutes": [
+      7,
+      14,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17,
+      17
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": false,
+    "id": "lattice_study_pipes",
+    "name": "Pipe Connect",
+    "genre": "Connections",
+    "unit": "powered %",
+    "note": "A click rotates a pipe. Lattice reads the open ends, chooses a connected layout and checks whether power reaches every tile.",
+    "game": "study_pipes",
+    "kind": "local",
+    "duration": 600,
+    "record": "6ec5f619e1c3399a69f9a3432e38161d63cbcf5e080b26639e92dd5ed5105ebf",
+    "peak": 100,
+    "seed": 836924,
+    "video": "lattice_study_pipes",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/64-pipe-connect",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          560,
+          "(640, 718) → mouse.left+(640, 718)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          844,
+          "left click (614, 390)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "left click (796, 470)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "left click (796, 470)"
+        ]
+      },
+      {
+        "frame": 2984,
+        "action": [
+          2984,
+          "left click (640, 398)"
+        ]
+      },
+      {
+        "frame": 3596,
+        "action": [
+          3372,
+          "left click (796, 133)"
+        ]
+      },
+      {
+        "frame": 4196,
+        "action": [
+          4076,
+          "(563, 470) → mouse.left+(563, 470)"
+        ]
+      },
+      {
+        "frame": 4788,
+        "action": [
+          4788,
+          "left click (640, 470)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5300,
+          "(804, 133) → mouse.left+(804, 133)"
+        ]
+      },
+      {
+        "frame": 5908,
+        "action": [
+          5300,
+          "(804, 133) → mouse.left+(804, 133)"
+        ]
+      },
+      {
+        "frame": 6572,
+        "action": [
+          6572,
+          "left click (638, 398)"
+        ]
+      },
+      {
+        "frame": 7164,
+        "action": [
+          7164,
+          "left click (638, 398)"
+        ]
+      },
+      {
+        "frame": 7776,
+        "action": [
+          7776,
+          "left click (638, 398)"
+        ]
+      },
+      {
+        "frame": 8388,
+        "action": [
+          8388,
+          "left click (796, 318)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "(780, 160) → mouse.left+(780, 160)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9000,
+          "(780, 160) → mouse.left+(780, 160)"
+        ]
+      },
+      {
+        "frame": 10180,
+        "action": [
+          10180,
+          "left click (798, 240)"
+        ]
+      },
+      {
+        "frame": 10776,
+        "action": [
+          10776,
+          "left click (644, 240)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          10836,
+          "left click (780, 160)"
+        ]
+      },
+      {
+        "frame": 11976,
+        "action": [
+          11976,
+          "left click (721, 462)"
+        ]
+      }
+    ],
+    "minutes": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": true,
+    "id": "lattice_study_pairs",
+    "name": "Memory Match",
+    "genre": "Recall",
+    "unit": "moves",
+    "note": "Flip two cards and remember their locations. The first completed board took 16 moves. Fewer moves are better.",
+    "game": "study_pairs",
+    "kind": "local",
+    "duration": 600,
+    "record": "d0c9a04934345288141d101088f455869b6f7c18ebef124dfa1116935feaa421",
+    "peak": 16,
+    "seed": 836924,
+    "video": "lattice_study_pairs",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/06-memory-match",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          596,
+          "(480, 521) → mouse.left+(480, 521)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1076,
+          "(475, 294) → mouse.left+(475, 294)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1596,
+          "(475, 406) → mouse.left+(475, 406)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2340,
+          "(464, 517) → mouse.left+(464, 517)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2928,
+          "(674, 629) → mouse.left+(674, 629)"
+        ]
+      },
+      {
+        "frame": 3576,
+        "action": [
+          3576,
+          "left click (798, 208)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          3940,
+          "(786, 629) → mouse.left+(786, 629)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4636,
+          "(674, 294) → mouse.left+(674, 294)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5260,
+          "(674, 406) → mouse.left+(674, 406)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5816,
+          "(674, 517) → mouse.left+(674, 517)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6440,
+          "(656, 629) → mouse.left+(656, 629)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7028,
+          "(525, 294) → mouse.left+(525, 294)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7636,
+          "(406, 406) → mouse.left+(406, 406)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8208,
+          "(391, 517) → mouse.left+(391, 517)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8868,
+          "(632, 517) → mouse.left+(632, 517)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9448,
+          "left click (752, 517)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10072,
+          "left click (793, 206)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10600,
+          "left click (500, 294)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11264,
+          "(621, 294) → mouse.left+(621, 294)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11812,
+          "left click (793, 206)"
+        ]
+      }
+    ],
+    "minutes": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": false,
+    "id": "lattice_study_maze",
+    "name": "Maze Runner",
+    "genre": "Navigation",
+    "unit": "maze size",
+    "note": "Lattice looks for an open route to the exit and follows the route with arrow keys. A value of 15 means a 15 × 15 maze.",
+    "game": "study_maze",
+    "kind": "local",
+    "duration": 600,
+    "record": "51f3e33c65081afb96cfc45ec54d140f3969ee5229a622a0273bca49eb349cf0",
+    "peak": 15,
+    "seed": 836924,
+    "video": "lattice_study_maze",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/25-maze-runner",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 1144,
+        "action": [
+          1112,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1584,
+          "left click (778, 87)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2276,
+          "(604, 218) → mouse.left+(604, 218)"
+        ]
+      },
+      {
+        "frame": 2988,
+        "action": [
+          2988,
+          "(860, 68) → mouse.left+(860, 68)"
+        ]
+      },
+      {
+        "frame": 3588,
+        "action": [
+          3588,
+          "(796, 363) → mouse.left+(796, 363)"
+        ]
+      },
+      {
+        "frame": 4172,
+        "action": [
+          4172,
+          "(796, 363) → mouse.left+(796, 363)"
+        ]
+      },
+      {
+        "frame": 4760,
+        "action": [
+          4760,
+          "(796, 363) → mouse.left+(796, 363)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "(796, 363) → mouse.left+(796, 363)"
+        ]
+      },
+      {
+        "frame": 5960,
+        "action": [
+          5960,
+          "(868, 84) → mouse.left+(868, 84)"
+        ]
+      },
+      {
+        "frame": 6596,
+        "action": [
+          6596,
+          "left click (868, 84)"
+        ]
+      },
+      {
+        "frame": 7152,
+        "action": [
+          7152,
+          "(633, 364) → mouse.left+(633, 364)"
+        ]
+      },
+      {
+        "frame": 7728,
+        "action": [
+          7728,
+          "(379, 207) → mouse.left+(379, 207)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "ArrowRight"
+        ]
+      },
+      {
+        "frame": 8972,
+        "action": [
+          8972,
+          "left click (454, 356)"
+        ]
+      },
+      {
+        "frame": 9536,
+        "action": [
+          9536,
+          "(696, 291) → mouse.left+(696, 291)"
+        ]
+      },
+      {
+        "frame": 10152,
+        "action": [
+          10152,
+          "(454, 353) → mouse.left+(454, 353)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "(491, 320) → mouse.left+(491, 320)"
+        ]
+      },
+      {
+        "frame": 11360,
+        "action": [
+          11360,
+          "(598, 364) → mouse.left+(598, 364)"
+        ]
+      },
+      {
+        "frame": 11936,
+        "action": [
+          11936,
+          "(598, 364) → mouse.left+(598, 364)"
+        ]
+      }
+    ],
+    "minutes": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": false,
+    "id": "lattice_holdout_2048",
+    "name": "2048 · points",
+    "genre": "Tile merging",
+    "unit": "points",
+    "note": "The instructions omit the board size. Lattice locates the rows and columns before evaluating slides. The displayed value is the total score.",
+    "game": "holdout_2048",
+    "kind": "local",
+    "duration": 600,
+    "record": "e64c07f8ce214a11130e72ef043e284a5500bdd61fd40290cec878edd5691ec9",
+    "peak": 20368,
+    "seed": 836924,
+    "video": "lattice_holdout_2048",
+    "source": {
+      "repo": "https://github.com/gabrielecirulli/2048/tree/478b6ec346e3787f589e4af751378d06ded4cbbc",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          596,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1196,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1796,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2396,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2996,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3596,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4196,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4796,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5396,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5996,
+          "ArrowDown → release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6596,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7196,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7796,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8396,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8996,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9596,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10196,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10796,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11396,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "ArrowUp"
+        ]
+      }
+    ],
+    "minutes": [
+      1072,
+      2428,
+      4532,
+      6052,
+      7308,
+      8856,
+      12004,
+      13508,
+      15464,
+      20368
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": false,
+    "id": "lattice_study_equal",
+    "name": "2048 · tile",
+    "genre": "Tile merging",
+    "unit": "largest tile",
+    "note": "This implementation rewards the largest tile. Lattice reaches 2,048 near the end of the ten-minute run.",
+    "game": "study_equal",
+    "kind": "local",
+    "duration": 600,
+    "record": "10aa2ad720576bef9717fa5ace07b0a5fab369e41fb9a02eddd843737f6108b2",
+    "peak": 2048,
+    "seed": 836924,
+    "video": "lattice_study_equal",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/09-2048",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          596,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1196,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1796,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2396,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2996,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3596,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4196,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4796,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5396,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          5996,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6596,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7196,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7796,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8396,
+          "ArrowRight → release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8996,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9596,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10196,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10796,
+          "ArrowUp → release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11396,
+          "ArrowLeft → release"
+        ]
+      },
+      {
+        "frame": 11996,
+        "action": [
+          11996,
+          "left click (572, 539)"
+        ]
+      }
+    ],
+    "minutes": [
+      128,
+      256,
+      512,
+      512,
+      512,
+      1024,
+      1024,
+      1024,
+      1024,
+      2048
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "original",
+    "lower": true,
+    "id": "lattice_study_lights",
+    "name": "Lights Out",
+    "genre": "Switches",
+    "unit": "moves",
+    "note": "A move flips several lights at once. The board first went dark after 11 clicks. Fewer moves are better.",
+    "game": "study_lights",
+    "kind": "local",
+    "duration": 600,
+    "record": "10a1610e29d7d7379a9355024fd4df5a71676b6aca7ac6c759e1a20b6aba90e0",
+    "peak": 11,
+    "seed": 836924,
+    "video": "lattice_study_lights",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/32-lights-out",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 584,
+        "action": [
+          584,
+          "left click (786, 318)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1148,
+          "(635, 320) → mouse.left+(635, 320)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1744,
+          "(556, 320) → mouse.left+(556, 320)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2332,
+          "(460, 321) → mouse.left+(460, 321)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          2960,
+          "(446, 327) → mouse.left+(446, 327)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3304,
+          "(671, 327) → mouse.left+(671, 327)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4104,
+          "(490, 327) → mouse.left+(490, 327)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4748,
+          "(391, 327) → mouse.left+(391, 327)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5276,
+          "left click (451, 327)"
+        ]
+      },
+      {
+        "frame": 5940,
+        "action": [
+          5940,
+          "left click (558, 327)"
+        ]
+      },
+      {
+        "frame": 6576,
+        "action": [
+          6576,
+          "left click (492, 327)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "left click (492, 327)"
+        ]
+      },
+      {
+        "frame": 7788,
+        "action": [
+          7788,
+          "Space"
+        ]
+      },
+      {
+        "frame": 8364,
+        "action": [
+          8364,
+          "left click (492, 327)"
+        ]
+      },
+      {
+        "frame": 8988,
+        "action": [
+          8988,
+          "left click (568, 327)"
+        ]
+      },
+      {
+        "frame": 9536,
+        "action": [
+          9536,
+          "left click (568, 327)"
+        ]
+      },
+      {
+        "frame": 10196,
+        "action": [
+          10196,
+          "left click (490, 327)"
+        ]
+      },
+      {
+        "frame": 10684,
+        "action": [
+          10684,
+          "left click (565, 327)"
+        ]
+      },
+      {
+        "frame": 11392,
+        "action": [
+          11392,
+          "left click (490, 327)"
+        ]
+      },
+      {
+        "frame": 11988,
+        "action": [
+          11988,
+          "left click (775, 553)"
+        ]
+      }
+    ],
+    "minutes": [
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "rephrased",
+    "lower": false,
+    "id": "lattice_drill_siege",
+    "name": "Neon Siege",
+    "genre": "Defense",
+    "unit": "points",
+    "note": "Point at incoming enemies and fire. The first two minutes show 100 points. The highest score comes after seven minutes. This run used a rephrased brief.",
+    "game": "drill_siege",
+    "kind": "local",
+    "duration": 600,
+    "record": "03d6a900aa029467e299ee82a010989e3dcf2d65f67e89010556a1aa5b4f0734",
+    "peak": 3060,
+    "seed": 836924,
+    "video": "lattice_drill_siege",
+    "source": {
+      "repo": "https://github.com/AbdelazizAhmedMohamedAhmed/shooter-game/tree/b468a2ba761889957bd6a34540a644fba90ee177",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 580,
+        "action": [
+          580,
+          "left click (704, 217)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1196,
+          "Space+mouse.left+(640, 251)"
+        ]
+      },
+      {
+        "frame": 1796,
+        "action": [
+          1796,
+          "Space+mouse.left+(640, 251)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "Space+mouse.left+(672, 478)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "Space+mouse.left+(308, 737)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3588,
+          "Space+mouse.left+(1003, 803)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "Space+mouse.left+(222, 515)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "Space+mouse.left+(245, 465)"
+        ]
+      },
+      {
+        "frame": 5396,
+        "action": [
+          5396,
+          "Space+mouse.left+(1075, 274)"
+        ]
+      },
+      {
+        "frame": 5996,
+        "action": [
+          5996,
+          "Space+mouse.left+(181, 437)"
+        ]
+      },
+      {
+        "frame": 6596,
+        "action": [
+          6596,
+          "Space+mouse.left+(330, 388)"
+        ]
+      },
+      {
+        "frame": 7196,
+        "action": [
+          7196,
+          "Space+mouse.left+(877, 356)"
+        ]
+      },
+      {
+        "frame": 7796,
+        "action": [
+          7796,
+          "Space+mouse.left+(249, 505)"
+        ]
+      },
+      {
+        "frame": 8396,
+        "action": [
+          8396,
+          "Space+mouse.left+(530, 353)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "Space+mouse.left+(1098, 505)"
+        ]
+      },
+      {
+        "frame": 9596,
+        "action": [
+          9596,
+          "Space+mouse.left+(1119, 328)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "Space+mouse.left+(201, 656)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "Space+mouse.left+(1136, 687)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "Space+mouse.left+(381, 668)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "Space+mouse.left+(914, 194)"
+        ]
+      }
+    ],
+    "minutes": [
+      50,
+      100,
+      300,
+      480,
+      1130,
+      1850,
+      2720,
+      3060,
+      3060,
+      3060
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "rephrased",
+    "lower": false,
+    "id": "lattice_arcade_ski_slope",
+    "name": "Ski Slope",
+    "genre": "Steering",
+    "unit": "distance",
+    "note": "Steer through gaps as the slope scrolls. The longest run is measured by the distance counter. This run used a rephrased brief.",
+    "game": "arcade_ski_slope",
+    "kind": "local",
+    "duration": 600,
+    "record": "45e49f92faa5d2d061c3e97c601a066a8b7cb930cdd5af540312952b523e5506",
+    "peak": 2021,
+    "seed": 836924,
+    "video": "lattice_arcade_ski_slope",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/43-ski-slope",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 580,
+        "action": [
+          580,
+          "ArrowRight+(640, 240) → (640, 240)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1104,
+          "ArrowLeft+(640, 240) → (640, 240)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "ArrowLeft+(640, 240) → (640, 240)"
+        ]
+      },
+      {
+        "frame": 2372,
+        "action": [
+          2372,
+          "r"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "r → release"
+        ]
+      },
+      {
+        "frame": 3580,
+        "action": [
+          3580,
+          "ArrowLeft+(640, 256) → (640, 256)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "ArrowRight+(640, 256) → (640, 256)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "ArrowLeft+(640, 256) → (640, 256)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5212,
+          "ArrowLeft+(640, 256) → (640, 256)"
+        ]
+      },
+      {
+        "frame": 5984,
+        "action": [
+          5984,
+          "Space"
+        ]
+      },
+      {
+        "frame": 6596,
+        "action": [
+          6596,
+          "ArrowLeft+(640, 400) → (640, 400)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "ArrowRight+(640, 400) → (640, 400)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "r → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "ArrowLeft+(640, 400) → (640, 400)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8988,
+          "ArrowLeft+(640, 400) → (640, 400)"
+        ]
+      },
+      {
+        "frame": 9596,
+        "action": [
+          9596,
+          "r+(640, 400) → (640, 400)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "r → release"
+        ]
+      },
+      {
+        "frame": 10792,
+        "action": [
+          10716,
+          "ArrowRight+(639, 254) → (639, 254)"
+        ]
+      },
+      {
+        "frame": 11384,
+        "action": [
+          11384,
+          "r+(639, 254) → (639, 254)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11984,
+          "ArrowRight+(639, 254) → (639, 254)"
+        ]
+      }
+    ],
+    "minutes": [
+      1415,
+      1415,
+      1622,
+      2021,
+      2021,
+      2021,
+      2021,
+      2021,
+      2021,
+      2021
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "rephrased",
+    "lower": false,
+    "id": "lattice_arcade_catch_falling",
+    "name": "Catch Falling",
+    "genre": "Collection",
+    "unit": "points",
+    "note": "Move the basket under falling fruit while avoiding bombs. The best score was reached after three minutes. This run used a rephrased brief.",
+    "game": "arcade_catch_falling",
+    "kind": "local",
+    "duration": 600,
+    "record": "bb55617d555b71fa516af3d92c6390c9c258dbb9ffcab898893e636974730dd6",
+    "peak": 520,
+    "seed": 836924,
+    "video": "lattice_arcade_catch_falling",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/40-catch-falling",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "mouse.left+(496, 653)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1196,
+          "(639, 439) → mouse.left+(639, 439)"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4188,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8396,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          8976,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9596,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "ArrowRight+(756, 653) → (756, 653)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11972,
+          "ArrowLeft+(756, 653) → (756, 653)"
+        ]
+      }
+    ],
+    "minutes": [
+      230,
+      300,
+      470,
+      520,
+      520,
+      520,
+      520,
+      520,
+      520,
+      520
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "rephrased",
+    "lower": false,
+    "id": "lattice_cue_rhythm",
+    "name": "Rhythm Tap",
+    "genre": "Timing",
+    "unit": "combo",
+    "note": "The correct key depends on the lane. The time to press depends on the distance from the note to the line. The best streak was 14. This run used a rephrased brief.",
+    "game": "cue_rhythm",
+    "kind": "local",
+    "duration": 600,
+    "record": "5808ac2d3616efcfc48785b50571877160b77f17e95da0d1e03060bfa91686b3",
+    "peak": 14,
+    "seed": 836924,
+    "video": "lattice_cue_rhythm",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/58-rhythm-tap",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 600,
+        "action": [
+          600,
+          "k → release"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 1800,
+        "action": [
+          1800,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 2400,
+        "action": [
+          2400,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 3600,
+        "action": [
+          3600,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "j → release"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "j → release"
+        ]
+      }
+    ],
+    "minutes": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
+    "brief": "rephrased",
+    "lower": false,
+    "id": "lattice_arcade_fishing",
+    "name": "Fishing",
+    "genre": "Waiting",
+    "unit": "catches",
+    "note": "The agent did not land a fish in ten minutes. The zero includes all retries. This run used a rephrased brief.",
+    "game": "arcade_fishing",
+    "kind": "local",
+    "duration": 600,
+    "record": "d2a0ca74d2b39e36048d1a0ff256fd21366b887498017ba9d2111e1a875ed6d0",
+    "peak": 0,
+    "seed": 836924,
+    "video": "lattice_arcade_fishing",
+    "source": {
+      "repo": "https://github.com/NnopponS/100-games/tree/56fccaa09b157859dfd688fa5bf1d06e2555a910/44-fishing",
+      "license": "MIT"
+    },
+    "screens": [
+      {
+        "frame": 588,
+        "action": [
+          588,
+          "(868, 488)"
+        ]
+      },
+      {
+        "frame": 1200,
+        "action": [
+          1200,
+          "(567, 493)"
+        ]
+      },
+      {
+        "frame": 1784,
+        "action": [
+          1784,
+          "left click (567, 493)"
+        ]
+      },
+      {
+        "frame": 2396,
+        "action": [
+          2388,
+          "(567, 493)"
+        ]
+      },
+      {
+        "frame": 3000,
+        "action": [
+          3000,
+          "Space+(639, 497) → (639, 497)"
+        ]
+      },
+      {
+        "frame": 3588,
+        "action": [
+          3588,
+          "left click (954, 484)"
+        ]
+      },
+      {
+        "frame": 4200,
+        "action": [
+          4200,
+          "(954, 500)"
+        ]
+      },
+      {
+        "frame": 4800,
+        "action": [
+          4800,
+          "(639, 182)"
+        ]
+      },
+      {
+        "frame": 5400,
+        "action": [
+          5400,
+          "left click (640, 370)"
+        ]
+      },
+      {
+        "frame": 6000,
+        "action": [
+          6000,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 6600,
+        "action": [
+          6600,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 7200,
+        "action": [
+          7200,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 7800,
+        "action": [
+          7800,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 8400,
+        "action": [
+          8400,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 9000,
+        "action": [
+          9000,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 9600,
+        "action": [
+          9600,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 10200,
+        "action": [
+          10200,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 10800,
+        "action": [
+          10800,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 11400,
+        "action": [
+          11400,
+          "(640, 370)"
+        ]
+      },
+      {
+        "frame": 11992,
+        "action": [
+          11992,
+          "(640, 370)"
+        ]
+      }
+    ],
+    "minutes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "controller": "8c1e324baa8cf0ff1db37a9ec151cc33aabb5e654406602b4bad1ac40d447086",
+    "backend": "27B local",
+    "release": "Lattice",
+    "clip": "observations"
+  },
+  {
     "id": "glimmer_motion_ghost_catch",
     "name": "Ghost Catch",
     "genre": "Pointing",
